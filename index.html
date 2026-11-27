@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<title>A/L 2027 Study Hub</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b2e;--panel2:#19233a;--line:#293651;--text:#edf3ff;--muted:#9caac4;--accent:#a78bfa;--math:#DC2626;--physics:#16A34A;--chem:#2563EB;--gold:#fbbf24;--danger:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#1c2450 0,transparent 34%),radial-gradient(circle at 100% 15%,#102d38 0,transparent 28%),var(--bg);color:var(--text);font:15px/1.5 Inter,'Noto Sans Sinhala',Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#222e49;color:var(--text);border-radius:10px;padding:9px 13px}button:hover{filter:brightness(1.15)}button.primary{background:var(--accent);border-color:transparent;color:#17122b;font-weight:700}button.danger{background:#472235;color:#ffdce4}input,select,textarea{background:#0d1527;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0;width:100%}label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}.app{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}.sidebar{padding:22px 14px;border-right:1px solid var(--line);background:#0a1020cc;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 22px}.brandicon{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#a78bfa,#60a5fa);display:grid;place-items:center;color:#101426;font-size:22px;font-weight:900}.brand strong{display:block;font-size:16px}.brand small{color:var(--muted)}.nav{display:grid;gap:5px}.nav button{text-align:left;background:transparent;border-color:transparent;color:#b6c2d9;padding:11px 12px}.nav button.active,.nav button:hover{background:#202b46;color:white;border-color:#344363}.nav .navlabel{font-size:10px;letter-spacing:1.5px;color:#71819e;padding:15px 12px 4px}.side-note{margin-top:22px;padding:13px;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:12px}.main{padding:26px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:24px;flex-wrap:wrap}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.topbar h1{font-size:clamp(24px,3vw,34px);margin:4px 0}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--physics)}.dot.cloud{background:#0EA5E9}.view{display:none}.view.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 12px}.section-head h2{font-size:19px;margin:0}.section-head p{color:var(--muted);margin:3px 0 0;font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:linear-gradient(145deg,#172139f5,#111a2df5);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0;box-shadow:0 10px 28px #00000012}.metric{display:flex;justify-content:space-between;gap:10px}.metric .label{color:var(--muted);font-size:12px}.metric .value{font-size:27px;font-weight:800;margin-top:7px;letter-spacing:-.5px}.metric .sub{color:var(--muted);font-size:11px;margin-top:2px}.metric-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#283252;font-size:18px}.accent-line{height:4px;border-radius:4px;margin-top:15px;background:#293650;overflow:hidden}.accent-line span{display:block;height:100%;background:var(--accent);width:0}.subject-card{position:relative;overflow:hidden}.subject-card:after{content:"";position:absolute;width:110px;height:110px;right:-40px;top:-40px;border-radius:50%;background:var(--subject);opacity:.12}.subject-title{font-size:18px;font-weight:800}.subject-card .big{font-size:25px;font-weight:800;margin:8px 0}.subject-card p{color:var(--muted);font-size:12px;margin:0}.subject-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.subject-links button{font-size:11px;padding:7px 9px}.formrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.formrow.three{grid-template-columns:repeat(3,minmax(0,1fr))}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.muted{color:var(--muted)}.small{font-size:12px}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #34415c;border-radius:12px}.list{display:grid;gap:8px}.item{display:flex;align-items:center;gap:10px;padding:11px;background:#10192b;border:1px solid #27334d;border-radius:11px}.item input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}.item-main{flex:1;min-width:0}.item-main strong{display:block;overflow-wrap:anywhere}.item-main small{color:var(--muted)}.done strong{text-decoration:line-through;color:#7e8ba5}.tag{font-size:10px;padding:4px 7px;border-radius:7px;background:#283450;color:#cbd5ed;white-space:nowrap}.tag.math{color:#d9ccff;background:#342b58}.tag.physics{color:#a6f3d5;background:#163e38}.tag.chemistry{color:#c2e1ff;background:#183c5a}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:650px;font-size:12px}th,td{padding:9px;border-bottom:1px solid #27334b;border-right:1px solid #27334b;text-align:left}th{background:#1b2740;color:#c4d0e6;position:sticky;top:0}td{background:#111a2d}td input,td select{padding:7px;font-size:11px;min-width:90px}td .slottext{min-width:135px}.barlist{display:grid;gap:12px}.barrow{display:grid;grid-template-columns:100px minmax(80px,1fr) 75px;gap:10px;align-items:center;font-size:12px}.track{height:12px;border-radius:99px;background:#29354e;overflow:hidden}.fill{height:100%;border-radius:99px;background:var(--bar,var(--accent));width:0;transition:width .25s}.chart{display:flex;align-items:end;gap:8px;height:180px;padding:16px 5px 0;border-bottom:1px solid var(--line)}.chart-col{flex:1;min-width:18px;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px}.chart-bar{width:min(100%,32px);min-height:2px;border-radius:6px 6px 0 0;background:var(--bar,var(--accent));position:relative}.chart-col small{font-size:10px;color:var(--muted);white-space:nowrap}.chart-col b{font-size:10px;color:#dbe5f8}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tabs button.active{background:var(--accent);color:#151026;border-color:transparent;font-weight:700}.timer{font-size:clamp(42px,8vw,68px);font-weight:850;letter-spacing:2px;text-align:center;margin:14px 0}.timer-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.subject-color{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.weekly-days{display:flex;gap:7px;flex-wrap:wrap}.weekly-days button{flex:1;min-width:70px}.notice{background:#172742;border:1px solid #324667;padding:12px;border-radius:12px;color:#cbd8f1;font-size:12px}.footer{margin:28px 0 5px;color:#70809d;font-size:11px;text-align:center}.hidden{display:none!important}
+
+/* Group, Photos, QR & Best Student Styles */
+.winner-banner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid rgba(251,191,36,.45);background:linear-gradient(125deg,rgba(251,191,36,.16),rgba(139,92,246,.12),rgba(14,165,233,.12));border-radius:16px;padding:15px 18px;margin-bottom:16px}.winner-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.winner-photo,.avatar-img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:var(--panel2);display:grid;place-items:center;font-weight:800;font-size:18px;flex-shrink:0}.avatar-img{width:44px;height:44px;font-size:15px;border-color:var(--line)}.winner-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(251,191,36,.22);color:var(--gold);border:1px solid rgba(251,191,36,.4);padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}.winner-name{font-size:22px;font-weight:900;margin-top:4px}.member-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.role-pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(139,92,246,.16);color:#c4b5fd;border:1px solid rgba(139,92,246,.35)}.role-pill.admin{background:rgba(251,191,36,.18);color:var(--gold);border-color:rgba(251,191,36,.4)}.qr-box{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}.qr-box img{width:132px;height:132px;border-radius:10px;background:#fff;padding:6px}.direction-box{padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);margin-top:10px}
+
+/* Large Best Student Popup Modal */
+.winner-modal-card{width:min(540px,100%);text-align:center;padding:28px 24px;border:1px solid rgba(251,191,36,.55);background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.22),transparent 55%),var(--panel)}.winner-popup-photo{width:136px;height:136px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);box-shadow:0 12px 32px rgba(251,191,36,.28);background:var(--panel2);display:grid;place-items:center;font-size:48px;font-weight:900;margin:14px auto 12px}.winner-popup-title{font-size:clamp(26px,4vw,34px);font-weight:900;margin:4px 0}.winner-popup-note{margin:12px auto 0;max-width:420px;padding:10px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:13px}
+
+/* Modal for Username + Password + Guest ("Both") */
+.modal-backdrop{position:fixed;inset:0;background:rgba(9,13,26,.65);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}.modal-backdrop.open{display:flex}.modal-card{width:min(450px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35)}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.modal-head h3{margin:0;font-size:18px}.auth-error{color:var(--danger);font-size:12px;margin-top:8px;font-weight:600}
+
+/* Clean Academic + Aurora theme layer */
+:root{--bg:#f5f7fb;--panel:#ffffff;--panel2:#f8fafc;--line:#e2e8f0;--text:#172033;--muted:#667085;--accent:#8B5CF6;--math:#DC2626;--physics:#16A34A;--chem:#2563EB;--gold:#d97706;--danger:#be123c;color-scheme:light}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(139,92,246,.12),transparent 29%),radial-gradient(ellipse at 78% 0%,rgba(14,165,233,.10),transparent 26%),radial-gradient(ellipse at 48% 4%,rgba(20,184,166,.08),transparent 25%),var(--bg);transition:background-color .2s,color .2s}
+.sidebar{background:rgba(255,255,255,.92);border-right-color:var(--line);backdrop-filter:blur(12px)}
+.brandicon{background:linear-gradient(135deg,#8B5CF6,#0EA5E9);color:white}
+.nav button{color:#475467}.nav button.active,.nav button:hover{background:#f1edff;color:#5b21b6;border-color:#ddd6fe}
+.nav .navlabel{color:#98a2b3}.card{background:var(--panel);border-color:var(--line);box-shadow:0 5px 18px rgba(15,23,42,.045)}
+button{background:#fff;color:var(--text);border-color:var(--line);transition:background-color .18s,border-color .18s,box-shadow .18s,transform .18s}
+button:hover{filter:none;background:#f8fafc;box-shadow:0 3px 10px rgba(15,23,42,.07)}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(14,165,233,.35);outline-offset:2px}
+button.primary{background:linear-gradient(120deg,#8B5CF6,#0EA5E9);color:#fff}button.danger{background:#fff1f2;color:#9f1239;border-color:#fecdd3}
+input,select,textarea{background:#fff;color:var(--text);border-color:#d0d5dd}label{color:var(--muted)}
+.metric-icon{background:#f1edff;color:#6d28d9}.accent-line,.track{background:#e9edf5}.empty{border-color:#cbd5e1}.item{background:#f8fafc;border-color:#e2e8f0}.tag{background:#eef2f7;color:#475467}.tag.math{color:#b91c1c;background:#fee2e2}.tag.physics{color:#166534;background:#dcfce7}.tag.chemistry{color:#1d4ed8;background:#dbeafe}
+th{background:#f1f5f9;color:#344054}th,td{border-color:#e2e8f0}td{background:#fff}.chart-col b{color:#344054}.notice{background:#f0f9ff;border-color:#bae6fd;color:#075985}.tabs button.active{background:var(--accent);color:#fff}.side-note{background:#fff}.pill{background:rgba(255,255,255,.8)}.role-pill{background:#f1edff;color:#5b21b6;border-color:#ddd6fe}.role-pill.admin{background:#fef3c7;color:#b45309;border-color:#fde68a}
+body[data-theme="dark"]{--bg:#0b1020;--panel:#131b2e;--panel2:#19233a;--line:#293651;--text:#edf3ff;--muted:#9caac4;--accent:#8B5CF6;--math:#DC2626;--physics:#16A34A;--chem:#2563EB;--gold:#fbbf24;--danger:#fb7185;color-scheme:dark;background:radial-gradient(ellipse at 12% 0%,rgba(139,92,246,.18),transparent 30%),radial-gradient(ellipse at 82% 4%,rgba(14,165,233,.12),transparent 27%),var(--bg)}
+body[data-theme="dark"] .sidebar{background:rgba(10,16,32,.92);border-color:var(--line)}body[data-theme="dark"] .nav button{color:#b6c2d9}body[data-theme="dark"] .nav button.active,body[data-theme="dark"] .nav button:hover{background:#202b46;color:white;border-color:#344363}body[data-theme="dark"] .card{background:linear-gradient(145deg,#172139f5,#111a2df5);border-color:var(--line);box-shadow:0 10px 28px #00000012}body[data-theme="dark"] button{background:#222e49;color:var(--text);border-color:var(--line)}body[data-theme="dark"] button.primary{background:linear-gradient(120deg,#8B5CF6,#0EA5E9);color:white}body[data-theme="dark"] button.danger{background:#472235;color:#ffdce4}body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea{background:#0d1527;color:var(--text);border-color:var(--line)}body[data-theme="dark"] .metric-icon{background:#283252;color:var(--text)}body[data-theme="dark"] .item{background:#10192b;border-color:#27334d}body[data-theme="dark"] .tag{background:#283450;color:#cbd5ed}body[data-theme="dark"] .tag.math{color:#fecaca;background:#7f1d1d}body[data-theme="dark"] .tag.physics{color:#a6f3d5;background:#163e38}body[data-theme="dark"] .tag.chemistry{color:#c2e1ff;background:#183c5a}body[data-theme="dark"] th{background:#1b2740;color:#c4d0e6}body[data-theme="dark"] td{background:#111a2d}body[data-theme="dark"] th,body[data-theme="dark"] td{border-color:#27334b}body[data-theme="dark"] .chart-col b{color:#dbe5f8}body[data-theme="dark"] .notice{background:#172742;border-color:#324667;color:#cbd8f1}body[data-theme="dark"] .side-note{background:transparent}body[data-theme="dark"] .pill{background:transparent}body[data-theme="dark"] .nav .navlabel{color:#71819e}body[data-theme="dark"] .tabs button.active{color:#fff}body[data-theme="dark"] .role-pill{background:rgba(139,92,246,.16);color:#c4b5fd;border-color:rgba(139,92,246,.35)}body[data-theme="dark"] .role-pill.admin{background:rgba(251,191,36,.18);color:var(--gold);border-color:rgba(251,191,36,.4)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:1050px){.app{grid-template-columns:200px minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.main{padding:20px}}
+@media(max-width:700px){.app{display:block}.sidebar{height:auto;position:relative;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:3px 4px 12px}.nav{display:flex;overflow-x:auto;gap:4px}.nav .navlabel{display:none}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.side-note{display:none}.main{padding:14px}.grid,.grid.two,.grid.three{grid-template-columns:1fr}.formrow,.formrow.three{grid-template-columns:1fr}.topbar{margin-bottom:15px}.metric .value{font-size:24px}.card{padding:14px}.barrow{grid-template-columns:80px minmax(60px,1fr) 55px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brandicon">A+</div><div><strong>A/L 2027 Hub</strong><small id="sidebarMode">Guest + Local/Cloud</small></div></div>
+  <nav class="nav" id="nav">
+    <div class="navlabel">WORKSPACE</div>
+    <button class="active" data-view="overview">⌂ &nbsp; Overview</button>
+    <button data-view="group">👥 &nbsp; Study group</button>
+    <button data-view="timetable">▦ &nbsp; Weekly timetable</button>
+    <button data-view="goals">◎ &nbsp; Today's goals</button>
+    <button data-view="todo">☑ &nbsp; To-do list</button>
+    <div class="navlabel">SUBJECTS</div>
+    <button data-view="maths">∑ &nbsp; Maths</button>
+    <button data-view="physics">⌁ &nbsp; Physics</button>
+    <button data-view="chemistry">⚗ &nbsp; Chemistry</button>
+    <div class="navlabel">ANALYTICS</div>
+    <button data-view="analytics">▥ &nbsp; Analytics dashboard</button>
+    <button data-view="examreports">📈 &nbsp; Exam Reports</button>
+    <button data-view="daily">◷ &nbsp; Daily report</button>
+    <button data-view="settings">⚙ &nbsp; Settings & backup</button>
+  </nav>
+  <div class="side-note" id="sideStorageNote">🔒 <strong>Hybrid storage (Local + Profile)</strong><br>No email needed. Use as Guest or sign in with Username & Password.</div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div><div class="eyebrow" id="topEyebrow">YOUR PERSONAL STUDY SPACE</div><h1 id="pageTitle">Overview</h1><div class="muted small" id="todayLabel"></div></div>
+    <div class="top-actions">
+      <span class="pill" id="storagePill"><span class="dot" id="storageDot"></span> <span id="storageStatusText">Local + Auto-save</span></span>
+      <button id="authBtn" type="button">👤 Guest · Login</button>
+      <button id="themeToggle" type="button" aria-label="Switch color theme">☀️ Light mode</button>
+      <button id="quickAdd" type="button">＋ Add record</button>
+    </div>
+  </header>
+
+  <section class="view active" id="view-overview">
+    <div class="winner-banner" id="dailyWinnerBanner"></div>
+    <div class="grid" id="overviewMetrics"></div>
+    <div class="section-head"><div><h2>A/L countdown</h2><p>Set the official exam date in Settings when it is announced.</p></div><button onclick="showView('settings')">Set exam date</button></div>
+    <div class="card" id="countdownCard"></div>
+    <div class="section-head"><div><h2>Subject progress overview</h2><p>Study time, marks and progress for each subject.</p></div></div>
+    <div class="grid three" id="subjectCards"></div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card"><div class="section-head" style="margin-top:0"><div><h2>Today's goals</h2><p>Quick daily check-in</p></div><button onclick="showView('goals')">View all</button></div><div id="overviewGoals"></div></div>
+      <div class="card"><div class="section-head" style="margin-top:0"><div><h2>Last 7 days · Focus</h2><p>Minutes by day</p></div><button onclick="showView('analytics')">Analytics</button></div><div id="overviewChart"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-group">
+    <div class="winner-banner" id="groupWinnerBanner"></div>
+
+    <div class="grid two">
+      <div class="card">
+        <h2>Group setup, members & photos</h2>
+        <p class="muted small">Brother is Admin (direction, work/to-do review & Best Student pick only). You & Friend are students.</p>
+        <form id="groupSettingsForm">
+          <div class="formrow">
+            <div><label>Group name</label><input id="groupNameInput" required placeholder="e.g. Trio Study Squad"></div>
+            <div><label>Review date</label><input type="date" id="groupReviewDate"></div>
+          </div>
+          <div class="formrow" style="margin-top:10px">
+            <div><label>Me (Student name)</label><input id="memberMeInput" required placeholder="Me"></div>
+            <div><label>Me photo (upload or URL)</label><input id="memberMePhotoInput" type="file" accept="image/*"></div>
+          </div>
+          <div class="formrow" style="margin-top:10px">
+            <div><label>Friend (Student name)</label><input id="memberFriendInput" required placeholder="Friend"></div>
+            <div><label>Friend photo (upload or URL)</label><input id="memberFriendPhotoInput" type="file" accept="image/*"></div>
+          </div>
+          <div class="formrow" style="margin-top:10px">
+            <div><label>Brother (Admin name)</label><input id="memberBrotherInput" required placeholder="Brother"></div>
+            <div><label>Brother photo (upload or URL)</label><input id="memberBrotherPhotoInput" type="file" accept="image/*"></div>
+          </div>
+          <div class="formrow" style="margin-top:10px">
+            <div><label>Active viewer mode</label>
+              <select id="activeViewerSelect">
+                <option value="me">Me (Student)</option>
+                <option value="friend">Friend (Student)</option>
+                <option value="brother">Brother (Admin)</option>
+              </select>
+            </div>
+            <div><label>Photo URL override (optional)</label><input id="photoUrlInput" placeholder="https://... (applies to selected log member)"></div>
+          </div>
+          <div class="actions"><button type="submit" class="primary">Save group & photos</button></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Admin · Direction & Best Student of the Day</h2>
+        <p class="muted small" id="adminPickHint">Brother (Admin) guides You & Friend, reviews work/to-dos, and picks the Best Student of the Day.</p>
+        <form id="directionForm">
+          <div><label>Admin direction / guidance for Me & Friend</label>
+            <textarea id="adminDirectionInput" rows="2" placeholder="e.g. Focus on Physics past papers first and finish all to-do items before 8 PM."></textarea>
+          </div>
+          <div class="actions"><button type="submit" id="saveDirectionBtn">📌 Post direction</button></div>
+        </form>
+        <div class="direction-box" id="directionDisplayBox"></div>
+
+        <form id="winnerForm" style="margin-top:14px">
+          <div class="formrow">
+            <div><label>Best student of the day (Me or Friend)</label>
+              <select id="winnerSelect"></select>
+            </div>
+            <div><label>Winner note (optional)</label>
+              <input id="winnerNoteInput" placeholder="e.g. Highest merit score & all tasks done">
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="primary" id="saveWinnerBtn">🏆 Declare Best Student</button>
+            <button type="button" id="openWinnerPopupBtn">🪟 Open Popup</button>
+            <button type="button" id="clearWinnerBtn">Clear winner</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div><h2>Daily challenge targets & quick share</h2><p>Set daily targets for You & Friend, and copy/export today's group summary.</p></div>
+      <div class="actions" style="margin:0">
+        <button type="button" id="copyGroupSummaryBtn">📋 Copy summary</button>
+        <button type="button" class="primary" id="downloadGroupSummaryBtn">⬇ Export summary</button>
+      </div>
+    </div>
+
+    <div class="grid two">
+      <div class="card">
+        <h2>Group target / daily challenge</h2>
+        <form id="groupTargetForm">
+          <div class="formrow">
+            <div><label>Daily focus target (minutes)</label><input id="targetMinutesInput" type="number" min="1" step="1" required></div>
+            <div><label>Daily completed to-do target</label><input id="targetTodosInput" type="number" min="1" step="1" required></div>
+          </div>
+          <div class="actions"><button type="submit" class="primary">Save daily target</button></div>
+        </form>
+        <div id="groupTargetProgressBox" style="margin-top:12px"></div>
+      </div>
+
+      <div class="card">
+        <h2>Invite link & QR code</h2>
+        <p class="muted small">Generate a link and QR code. Opening the link automatically joins/applies this group.</p>
+        <div class="formrow">
+          <div><label>Join as role / member</label>
+            <select id="inviteJoinMemberSelect">
+              <option value="friend">Friend (Student)</option>
+              <option value="me">Me (Student)</option>
+              <option value="brother">Brother (Admin)</option>
+            </select>
+          </div>
+          <div><label>Invite link</label><input id="inviteLinkInput" readonly></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="primary" id="generateInviteBtn">🔗 Generate link & QR</button>
+          <button type="button" id="copyInviteLinkBtn">📋 Copy link</button>
+        </div>
+        <div class="qr-box" id="qrContainer"></div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div><h2>Students progress (Auto from accounts) · <span id="groupDateLabel"></span></h2><p>Admin automatically reads work time & completed to-dos from Me & Friend accounts/profiles.</p></div>
+      <div class="formrow" style="max-width:240px;margin:0">
+        <div><label style="margin-bottom:2px">Selected student (for photo URL)</label><select id="logMemberSelect"></select></div>
+      </div>
+    </div>
+    <div class="grid two" id="groupMemberCards"></div>
+
+    <div class="grid two" style="margin-top:14px">
+      <div class="card">
+        <h2>Weekly winner counts</h2>
+        <p class="muted small">How many times each student won Best Student of the Day this week.</p>
+        <div id="weeklyWinCountsBox"></div>
+      </div>
+      <div class="card">
+        <h2>Daily winner history</h2>
+        <p class="muted small">History of Best Student of the Day across dates.</p>
+        <div id="winnerHistoryList" class="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-timetable">
+    <div class="section-head"><div><h2>Weekly timetable · 24 hours</h2><p>Plan each hour for every day. Changes save automatically.</p></div><div class="actions"><button id="clearTimetable">Clear selected day</button><button class="primary" id="exportTimetable">Export CSV</button></div></div>
+    <div class="weekly-days" id="timetableDays"></div>
+    <div class="table-wrap" style="margin-top:12px"><table id="timetableTable"></table></div>
+  </section>
+
+  <section class="view" id="view-goals">
+    <div class="grid two">
+      <div class="card"><h2>Add a goal for today</h2><p class="muted small">Goals are saved separately for each date.</p><form id="goalForm"><div class="formrow"><div><label>Goal</label><input id="goalText" required placeholder="e.g. Complete integration questions"></div><div><label>Subject</label><select id="goalSubject"><option>Maths</option><option>Physics</option><option>Chemistry</option><option>General</option></select></div></div><div class="actions"><button class="primary">Add goal</button></div></form></div>
+      <div class="card"><div class="muted small">TODAY'S COMPLETION</div><div class="metric"><div><div class="value" id="goalPercent">0%</div><div class="sub" id="goalCount">0 of 0 goals completed</div></div><div class="metric-icon">◎</div></div><div class="accent-line"><span id="goalProgress"></span></div></div>
+    </div>
+    <div class="section-head"><div><h2>Goals for <span id="goalsDate"></span></h2><p>Tick each goal when you finish it.</p></div><input type="date" id="goalDate" style="max-width:180px"></div><div class="card"><div class="list" id="goalsList"></div></div>
+  </section>
+
+  <section class="view" id="view-todo">
+    <div class="grid two">
+      <div class="card"><h2>Create a task</h2><form id="todoForm"><div><label>Task</label><input id="todoText" required placeholder="What needs to be done?"></div><div class="formrow" style="margin-top:10px"><div><label>Subject</label><select id="todoSubject"><option>General</option><option>Maths</option><option>Physics</option><option>Chemistry</option></select></div><div><label>Due date</label><input id="todoDue" type="date"></div></div><div class="formrow" style="margin-top:10px"><div><label>Priority</label><select id="todoPriority"><option>Normal</option><option>High</option><option>Low</option></select></div><div><label> </label><button class="primary" style="width:100%">＋ Add task</button></div></div></form></div>
+      <div class="card"><div class="muted small">TASK SUMMARY</div><div class="grid two" style="margin-top:10px"><div><div class="value" id="todoPending">0</div><div class="muted small">Pending</div></div><div><div class="value" id="todoDone">0</div><div class="muted small">Completed</div></div></div><div class="accent-line"><span id="todoProgress"></span></div></div>
+    </div>
+    <div class="section-head"><h2>Your tasks</h2><div class="tabs" style="margin:0"><button class="active" data-todofilter="all">All</button><button data-todofilter="pending">Pending</button><button data-todofilter="done">Completed</button></div></div><div class="card"><div class="list" id="todoList"></div></div>
+  </section>
+
+  <section class="view" id="view-maths"><div id="subject-maths"></div></section>
+  <section class="view" id="view-physics"><div id="subject-physics"></div></section>
+  <section class="view" id="view-chemistry"><div id="subject-chemistry"></div></section>
+
+  <section class="view" id="view-analytics">
+    <div class="section-head"><div><h2>Analytics dashboard</h2><p>All statistics are calculated from your saved study records.</p></div><div><label>View date</label><input type="date" id="analyticsDate"></div></div>
+    <div class="grid" id="analyticsMetrics"></div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card"><h2>Progress overview</h2><p class="muted small">Focus time by subject · all-time</p><div id="progressOverview" class="barlist"></div></div>
+      <div class="card"><h2>Weekly focus</h2><p class="muted small">Minutes by subject · this week</p><div id="weeklyFocus" class="barlist"></div></div>
+    </div>
+    <div class="section-head"><div><h2>This week vs last week</h2><p>Focus time, papers done, average score and study days.</p></div></div>
+    <div class="card"><div class="table-wrap"><table id="weekCompare"></table></div></div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card"><h2>Focus sessions · selected day</h2><p class="muted small">Today / selected date, split into focus and paper sessions.</p><div id="sessionBreakdown"></div></div>
+      <div class="card"><h2>Last 7 days · Focus minutes</h2><div id="weeklyChart"></div></div>
+    </div>
+    <div class="section-head"><div><h2>Subject performance</h2><p>Paper marks vs self-study marks. Scores are percentages.</p></div></div><div class="grid three" id="performanceGraphs"></div>
+  </section>
+
+  <section class="view" id="view-examreports">
+    <div class="section-head"><div><h2>Exam Reports</h2><p>Subject marks over time · each point shows the score and maximum marks.</p></div></div>
+    <div class="notice" style="margin-bottom:14px">මෙම ප්‍රස්ථාරය ඔබ ඇතුළත් කරන ලකුණු අනුව ස්වයංක්‍රීයව යාවත්කාලීන වේ. ලකුණු ප්‍රතිශතයක් ලෙස පෙන්වන අතර, point එකක් මත mouse එක තැබූ විට ලබාගත් ලකුණු / උපරිම ලකුණු පෙන්වයි.</div>
+    <div class="grid" id="examReportGraphs"></div>
+  </section>
+
+  <section class="view" id="view-daily">
+    <div class="section-head"><div><h2>Daily report</h2><p>Review each day separately.</p></div><input type="date" id="dailyDate" style="max-width:180px"></div>
+    <div class="grid" id="dailyMetrics"></div>
+    <div class="grid two" style="margin-top:14px"><div class="card"><h2>Focus sessions</h2><div id="dailySessions"></div></div><div class="card"><h2>Goals and tasks</h2><div id="dailyTasks"></div></div></div>
+    <div class="card" style="margin-top:14px"><h2>Study records on this date</h2><div id="dailyRecords"></div></div>
+  </section>
+
+  <section class="view" id="view-settings">
+    <div class="grid two">
+      <div class="card"><h2>Exam countdown date</h2><p class="muted small">The exact 2027 A/L date may not be confirmed. Change this when the official date is announced.</p><label>Exam date</label><input type="date" id="examDate"><div class="actions"><button class="primary" id="saveExam">Save exam date</button></div></div>
+      <div class="card"><h2>Backup, account & sync</h2><p class="muted small">Works in both Guest/Local mode and Username + Password mode. Export backups anytime.</p><div class="actions"><button class="primary" id="exportBackup">Download backup JSON</button><label for="importBackup" style="display:inline-flex;align-items:center;border:1px solid var(--line);background:#222e49;color:var(--text);border-radius:10px;padding:9px 13px;cursor:pointer">Import backup JSON</label><input class="hidden" id="importBackup" type="file" accept=".json,application/json"><button id="syncNowBtn" type="button">☁️ Sync now</button></div><div class="notice" id="syncInfoBox" style="margin-top:12px">Hybrid mode active: changes save immediately to localStorage and sync to your Username profile when logged in.</div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+        <h3 style="margin:0 0 6px;font-size:15px">Cross-device share (Firebase / Room Code)</h3>
+        <p class="muted small" style="margin:0 0 10px">Share across different phones/PCs using a shared Room Code (or account) + optional Firebase config.</p>
+        <div class="formrow">
+          <div><label>Shared Room / Sync Code</label><input id="shareRoomCodeInput" placeholder="e.g. al2027-trio-room"></div>
+          <div><label>Firebase Config JSON (optional)</label><textarea id="firebaseConfigInput" rows="2" placeholder='{"apiKey":"...","projectId":"..."}'></textarea></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="primary" id="saveCrossDeviceBtn">Save & Connect Device Sync</button>
+          <button type="button" id="pullCrossDeviceBtn">⬇ Pull from Cloud</button>
+        </div>
+        <div class="muted small" id="crossDeviceStatusText" style="margin-top:8px">Using local/account sync. Add Firebase config or a Room Code to sync across separate devices.</div>
+      </div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h2>Data controls</h2><p class="muted small">The first-time state is all zero. Reset removes all saved records from this browser.</p><div class="actions"><button id="resetData" class="danger">Reset all data</button></div></div>
+  </section>
+  <div class="footer">A/L 2027 Study Hub · Guest + Username/Password Hybrid mode · Remember to export backups</div>
+</main>
+</div>
+
+<!-- Large Best Student of the Day Popup Window -->
+<div class="modal-backdrop" id="winnerPopupModal" role="dialog" aria-modal="true" aria-labelledby="winnerPopupHeading">
+  <div class="modal-card winner-modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="winner-badge" id="winnerPopupHeading">🏆 BEST STUDENT OF THE DAY</span>
+      <button type="button" id="closeWinnerPopupBtn">✕</button>
+    </div>
+    <div id="winnerPopupPhotoWrap"></div>
+    <div class="winner-popup-title" id="winnerPopupName">—</div>
+    <div class="muted small" id="winnerPopupMeta"></div>
+    <div class="winner-popup-note hidden" id="winnerPopupNote"></div>
+    <div class="actions" style="justify-content:center;margin-top:18px">
+      <button type="button" class="primary" id="dismissWinnerPopupBtn">Awesome! Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dual Login Modal: Guest (No login) OR Username + Password (No Email Needed) -->
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="authModalTitle">Study Hub Account</h3>
+      <button type="button" id="closeAuthModal">✕</button>
+    </div>
+    <p class="muted small" style="margin-top:0">Email අවශ්‍ය නැත. <strong>Guest</strong> ලෙස භාවිතා කරන්න, නැතහොත් <strong>Username + Password</strong> මගින් log වන්න.</p>
+
+    <div id="signedInPanel" class="notice hidden" style="margin-bottom:12px">
+      <div>Logged in as <strong id="activeUserLabel"></strong></div>
+      <div class="small" id="lastSyncLabel" style="margin-top:4px"></div>
+      <div class="actions" style="margin-top:10px">
+        <button type="button" class="primary" id="modalSyncBtn">☁️ Sync now</button>
+        <button type="button" id="logoutBtn">Log out (Guest mode)</button>
+      </div>
+    </div>
+
+    <div id="loggedOutPanel">
+      <div class="tabs" style="margin-top:0">
+        <button type="button" class="active" data-authtab="login">Sign In</button>
+        <button type="button" data-authtab="register">Create Account</button>
+      </div>
+
+      <form id="loginForm">
+        <div><label>Username</label><input id="loginUsername" required autocomplete="username" placeholder="ඔබේ නම (e.g. subash)"></div>
+        <div style="margin-top:10px"><label>Password</label><input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••"></div>
+        <div id="loginError" class="auth-error hidden"></div>
+        <div class="actions">
+          <button type="submit" class="primary">Sign In</button>
+          <button type="button" id="continueGuestBtn">Continue as Guest</button>
+        </div>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <div><label>Choose a Username</label><input id="regUsername" required minlength="3" autocomplete="username" placeholder="e.g. subash2027"></div>
+        <div class="formrow" style="margin-top:10px">
+          <div><label>Password</label><input id="regPassword" type="password" required minlength="4" autocomplete="new-password" placeholder="Min 4 characters"></div>
+          <div><label>Confirm Password</label><input id="regPasswordConfirm" type="password" required minlength="4" autocomplete="new-password" placeholder="Re-enter password"></div>
+        </div>
+        <div style="margin-top:10px"><label>Cloud Sync Endpoint URL (optional)</label><input id="regEndpoint" type="url" placeholder="https://your-cloud-api.example/sync"></div>
+        <div id="registerError" class="auth-error hidden"></div>
+        <div class="actions">
+          <button type="submit" class="primary">Create Account & Save Data</button>
+          <button type="button" id="continueGuestBtn2">Continue as Guest</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="toast" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e2e8f0;color:#101828;padding:10px 16px;border-radius:10px;box-shadow:0 10px 30px #0005;display:none;z-index:20;font-weight:700;font-size:13px"></div>
+<script>
+const $=id=>document.getElementById(id);
+const subjects={Maths:{key:'maths',color:'#DC2626'},Physics:{key:'physics',color:'#16A34A'},Chemistry:{key:'chemistry',color:'#2563EB'},General:{key:'general',color:'#d97706'}};
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const mondayISO=(dateStr)=>{let d=new Date(dateStr+'T12:00:00');let n=(d.getDay()+6)%7;d.setDate(d.getDate()-n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const addDays=(dateStr,n)=>{let d=new Date(dateStr+'T12:00:00');d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const fmtDate=s=>s?new Date(s+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'—';
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isSafePhotoUrl=u=>typeof u==='string'&&(/^(data:image\/[a-zA-Z0-9.+-]+;base64,|https?:\/\/|blob:)/i.test(u.trim()));
+
+const fresh=()=>({
+  version:4,
+  examDate:'2027-08-01',
+  goals:[],
+  todos:[],
+  sessions:[],
+  marks:[],
+  timetable:{},
+  timer:{duration:25,break:5},
+  settings:{},
+  group:{
+    id:'grp_'+Math.random().toString(36).slice(2,8),
+    name:'Study Trio',
+    adminRole:'brother',
+    activeViewer:'me',
+    direction:'Stay consistent with daily focus blocks and complete your to-do lists before night.',
+    directionUpdatedAt:'',
+    targets:{focusMinutes:120,todosCompleted:4},
+    members:{
+      me:{id:'me',name:'Me',role:'Student',photo:'',accountUsername:''},
+      friend:{id:'friend',name:'Friend',role:'Student',photo:'',accountUsername:''},
+      brother:{id:'brother',name:'Brother',role:'Admin',photo:'',accountUsername:''}
+    },
+    accountSnapshots:{},
+    winnersByDate:{}
+  },
+  auth:{mode:'guest',username:'',endpoint:'',lastSync:null}
+});
+
+const STORAGE_KEY='al2027-study-hub-v1';
+const USERS_KEY='al2027-study-hub-users-v1';
+const PROFILE_PREFIX='al2027-profile:';
+
+let data;
+try{
+  const parsed=JSON.parse(localStorage.getItem(STORAGE_KEY))||fresh();
+  const f=fresh();
+  data={
+    ...f,
+    ...parsed,
+    group:{
+      ...f.group,
+      ...(parsed.group||{}),
+      targets:{...f.group.targets,...((parsed.group&&parsed.group.targets)||{})},
+      members:{
+        me:{...f.group.members.me,...((parsed.group&&parsed.group.members&&parsed.group.members.me)||{})},
+        friend:{...f.group.members.friend,...((parsed.group&&parsed.group.members&&parsed.group.members.friend)||{})},
+        brother:{...f.group.members.brother,...((parsed.group&&parsed.group.members&&parsed.group.members.brother)||{})}
+      },
+      accountSnapshots:{...((parsed.group&&parsed.group.accountSnapshots)||f.group.accountSnapshots)},
+      winnersByDate:{...((parsed.group&&parsed.group.winnersByDate)||f.group.winnersByDate)}
+    },
+    auth:{...f.auth,...(parsed.auth||{})}
+  };
+  if(data.group.members.brother)data.group.members.brother.role='Admin';
+  if(data.group.members.me)data.group.members.me.role='Student';
+  if(data.group.members.friend)data.group.members.friend.role='Student';
+}catch(e){data=fresh()}
+
+async function hashPassword(username,password){
+  const raw=`al2027:${username.trim().toLowerCase()}:${password}`;
+  if(window.crypto&&crypto.subtle){
+    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  let h=0;for(let i=0;i<raw.length;i++)h=(Math.imul(31,h)+raw.charCodeAt(i))|0;
+  return 'h_'+Math.abs(h).toString(16);
+}
+
+function getUsers(){try{return JSON.parse(localStorage.getItem(USERS_KEY))||{}}catch(e){return{}}}
+function saveUsers(u){localStorage.setItem(USERS_KEY,JSON.stringify(u))}
+
+function mergeSnapshots(a,b){
+  const byId=(arrA=[],arrB=[])=>{
+    const map=new Map();
+    [...arrA,...arrB].forEach(item=>{if(item&&item.id)map.set(item.id,item)});
+    return [...map.values()];
+  };
+  const f=fresh();
+  const ga=a.group||{},gb=b.group||{};
+  return {
+    ...f,
+    ...a,
+    ...b,
+    goals:byId(a.goals,b.goals),
+    todos:byId(a.todos,b.todos),
+    sessions:byId(a.sessions,b.sessions),
+    marks:byId(a.marks,b.marks),
+    timetable:{...(a.timetable||{}),...(b.timetable||{})},
+    group:{
+      ...f.group,
+      ...ga,
+      ...gb,
+      targets:{...f.group.targets,...(ga.targets||{}),...(gb.targets||{})},
+      members:{
+        me:{...f.group.members.me,...((ga.members&&ga.members.me)||{}),...((gb.members&&gb.members.me)||{}),role:'Student'},
+        friend:{...f.group.members.friend,...((ga.members&&ga.members.friend)||{}),...((gb.members&&gb.members.friend)||{}),role:'Student'},
+        brother:{...f.group.members.brother,...((ga.members&&ga.members.brother)||{}),...((gb.members&&gb.members.brother)||{}),role:'Admin'}
+      },
+      accountSnapshots:{...(ga.accountSnapshots||{}),...(gb.accountSnapshots||{})},
+      winnersByDate:{...(ga.winnersByDate||{}),...(gb.winnersByDate||{})}
+    }
+  };
+}
+
+let _fbDb=null,_fbConfigKey='';
+function getFirestoreClient(){
+  const rawCfg=String(data.settings?.firebaseConfig||'').trim();
+  if(!rawCfg||typeof window.firebase==='undefined')return null;
+  try{
+    const cfg=typeof rawCfg==='string'?JSON.parse(rawCfg):rawCfg;
+    if(!cfg||!cfg.apiKey||!cfg.projectId)return null;
+    const sig=JSON.stringify({apiKey:cfg.apiKey,projectId:cfg.projectId,appId:cfg.appId||''});
+    if(_fbDb&&_fbConfigKey===sig)return _fbDb;
+    const appName='studyhub_shared_app';
+    const existingApp=firebase.apps.find(a=>a.name===appName);
+    const app=existingApp||firebase.initializeApp(cfg,appName);
+    _fbDb=firebase.firestore(app);
+    _fbConfigKey=sig;
+    return _fbDb;
+  }catch(e){return null}
+}
+
+function getCrossDeviceDocId(){
+  const room=getShareRoomCode().toLowerCase().replace(/[^a-z0-9_-]/g,'_');
+  if(room)return 'room_'+room;
+  const uname=(data.auth?.username||'').trim().toLowerCase().replace(/[^a-z0-9_-]/g,'_');
+  return uname?('user_'+uname):'';
+}
+
+// Hybrid Storage ("Both"): LocalStorage + Account Profile + Firebase Firestore / Optional Remote Endpoint
+const cloudAdapter={
+  async pushPull(snapshot){
+    const uname=(data.auth?.username||'').trim().toLowerCase();
+    const room=getShareRoomCode();
+    const endpoint=(data.auth?.endpoint||'').trim();
+    const db=getFirestoreClient();
+    const docId=getCrossDeviceDocId();
+
+    if(db&&docId){
+      const docRef=db.collection('al2027_study_hub_rooms').doc(docId);
+      const snapDoc=await docRef.get();
+      const remotePayload=snapDoc.exists?(snapDoc.data()?.payload||null):null;
+      const merged=remotePayload?mergeSnapshots(remotePayload,snapshot):snapshot;
+      await docRef.set({
+        docId,
+        roomCode:room||'',
+        username:uname||'',
+        updatedAt:new Date().toISOString(),
+        payload:merged
+      },{merge:true});
+      return{ok:true,remotePayload:merged,via:'firebase'};
+    }
+
+    if(endpoint){
+      const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:uname,roomCode:room,payload:snapshot})});
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      const remote=await res.json().catch(()=>null);
+      return{ok:true,remotePayload:remote?.payload||null,via:'endpoint'};
+    }
+
+    const profileKey=PROFILE_PREFIX+(uname||(room?('room:'+room.toLowerCase()):''));
+    if(!uname&&!room)return{ok:false,reason:'guest'};
+    const existingRaw=localStorage.getItem(profileKey);
+    const existing=existingRaw?JSON.parse(existingRaw):null;
+    const merged=existing?mergeSnapshots(existing,snapshot):snapshot;
+    localStorage.setItem(profileKey,JSON.stringify(merged));
+    return{ok:true,mergedPayload:merged,via:'local_profile'};
+  }
+};
+
+let syncTimer;
+async function syncCloud(silent=false){
+  const hasAccount=data.auth?.mode==='account'&&data.auth?.username;
+  const hasCrossDevice=Boolean(getShareRoomCode()&&getFirestoreClient())||Boolean(data.auth?.endpoint);
+  if(!hasAccount&&!hasCrossDevice){
+    updateAuthAndStorageUI();
+    return;
+  }
+  setStoragePill('syncing','Syncing…');
+  try{
+    const {auth,...payload}=data;
+    const result=await cloudAdapter.pushPull(payload);
+    if(result?.ok){
+      const incoming=result.remotePayload||result.mergedPayload;
+      if(incoming){
+        const merged=mergeSnapshots(payload,incoming);
+        data={...merged,auth:data.auth};
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+      }
+      data.auth={...data.auth,lastSync:new Date().toISOString()};
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+      updateAuthAndStorageUI();
+      if(!silent)toast(result.via==='firebase'?'Synced across devices (Firebase)':'Synced (Local + Profile)');
+    }
+  }catch(err){
+    setStoragePill('offline','Local saved · Sync pending');
+    if(!silent)toast('Saved locally; cloud sync offline');
+  }
+}
+
+function setStoragePill(state,label){
+  const dot=$('storageDot'),txt=$('storageStatusText');
+  if(txt)txt.textContent=label;
+  if(dot){
+    dot.classList.remove('cloud');
+    if(state==='cloud')dot.classList.add('cloud');
+  }
+}
+
+function computeSnapshotMetricsByDate(snap){
+  const byDate={};
+  const sessions=Array.isArray(snap?.sessions)?snap.sessions:[];
+  const todos=Array.isArray(snap?.todos)?snap.todos:[];
+  const dates=new Set([
+    todayISO(),
+    ...sessions.map(s=>s.date).filter(Boolean),
+    ...todos.map(t=>t.due||t.created).filter(Boolean)
+  ]);
+  dates.forEach(d=>{
+    const focusMin=sessions.filter(s=>s.date===d&&s.type==='Focus').reduce((a,s)=>a+Number(s.minutes||0),0);
+    const dayTodos=todos.filter(t=>(t.due||t.created||d)===d);
+    const doneTodos=dayTodos.filter(t=>t.done).length;
+    byDate[d]={
+      workMinutes:Math.round(focusMin),
+      todosDone:doneTodos,
+      todosTotal:dayTodos.length
+    };
+  });
+  return byDate;
+}
+
+function captureCurrentAccountSnapshot(){
+  const snap={
+    sessions:data.sessions||[],
+    todos:data.todos||[],
+    updatedAt:new Date().toISOString()
+  };
+  const uname=(data.auth?.username||'').trim().toLowerCase();
+  const viewer=data.group?.activeViewer||'me';
+  const key=uname||(viewer==='friend'?'friend_local':'me_local');
+  data.group.accountSnapshots[key]=snap;
+  if(uname){
+    if(viewer==='friend'&&data.group.members.friend&&!data.group.members.friend.accountUsername){
+      data.group.members.friend.accountUsername=data.auth.username;
+    }else if(viewer==='me'&&data.group.members.me&&!data.group.members.me.accountUsername){
+      data.group.members.me.accountUsername=data.auth.username;
+    }
+  }
+}
+
+function avatarHTML(member,extraClass=''){
+  const rawPhoto=(member?.photo||'').trim();
+  const safe=isSafePhotoUrl(rawPhoto)?rawPhoto:'';
+  const initial=escapeHTML((member?.name||'?').trim().slice(0,1).toUpperCase()||'?');
+  if(safe){
+    return `<img src="${safe}" alt="${escapeHTML(member.name)}" class="${extraClass}" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='grid'"><span class="${extraClass}" style="display:none">${initial}</span>`;
+  }
+  return `<span class="${extraClass}">${initial}</span>`;
+}
+
+function findStudentAccountSnapshot(studentId){
+  const g=data.group;
+  const member=g.members[studentId]||{};
+  const explicitUser=(member.accountUsername||'').trim().toLowerCase();
+  const currentUser=(data.auth?.username||'').trim().toLowerCase();
+
+  if(explicitUser&&g.accountSnapshots[explicitUser])return g.accountSnapshots[explicitUser];
+  if(explicitUser){
+    const profRaw=localStorage.getItem(PROFILE_PREFIX+explicitUser);
+    if(profRaw){try{return JSON.parse(profRaw)}catch(e){}}
+  }
+  if(g.activeViewer===studentId){
+    return {sessions:data.sessions||[],todos:data.todos||[]};
+  }
+  if(currentUser&&g.accountSnapshots[currentUser]&&studentId==='me'){
+    return g.accountSnapshots[currentUser];
+  }
+  const localKey=studentId==='friend'?'friend_local':'me_local';
+  if(g.accountSnapshots[localKey])return g.accountSnapshots[localKey];
+  const mName=(member.name||'').trim().toLowerCase();
+  if(mName&&g.accountSnapshots[mName])return g.accountSnapshots[mName];
+  return null;
+}
+
+function getStudentSummary(studentId,dateStr=todayISO()){
+  const g=data.group;
+  const snap=findStudentAccountSnapshot(studentId);
+  const dateMetrics=snap?computeSnapshotMetricsByDate(snap)[dateStr]:null;
+
+  let liveMin=0,liveDone=0,liveTotal=0;
+  if(g.activeViewer===studentId){
+    liveMin=Math.round((data.sessions||[]).filter(s=>s.date===dateStr&&s.type==='Focus').reduce((a,s)=>a+Number(s.minutes||0),0));
+    const dayTodos=(data.todos||[]).filter(t=>!t.due||t.due===dateStr);
+    liveDone=dayTodos.filter(t=>t.done).length;
+    liveTotal=dayTodos.length;
+  }
+
+  const workMinutes=Math.max(Number(dateMetrics?.workMinutes||0),liveMin);
+  const todosDone=Math.max(Number(dateMetrics?.todosDone||0),liveDone);
+  const todosTotal=Math.max(todosDone,Number(dateMetrics?.todosTotal||0),liveTotal);
+  const meritPoints=Math.round(workMinutes+(todosDone*15));
+  return {
+    studentId,
+    name:g.members[studentId]?.name||studentId,
+    photo:g.members[studentId]?.photo||'',
+    accountUsername:g.members[studentId]?.accountUsername||'',
+    role:'Student',
+    workMinutes,
+    todosDone,
+    todosTotal,
+    meritPoints
+  };
+}
+
+function isBrotherAdminActive(){
+  const uname=(data.auth?.username||'').trim().toLowerCase();
+  const brotherName=(data.group?.members?.brother?.name||'').trim().toLowerCase();
+  const brotherUser=(data.group?.members?.brother?.accountUsername||'').trim().toLowerCase();
+  return data.group?.activeViewer==='brother' || (uname && ((brotherName && uname===brotherName)||(brotherUser && uname===brotherUser)));
+}
+
+let lastShownWinnerSignature='';
+function openWinnerPopup(dateStr=todayISO()){
+  const g=data.group;
+  const win=g.winnersByDate&&g.winnersByDate[dateStr];
+  if(!win){toast('No Best Student chosen for this date yet');return}
+  const member=g.members[win.memberId]||{id:win.memberId,name:win.memberName,photo:''};
+  const displayName=member.name||win.memberName;
+  if($('winnerPopupHeading'))$('winnerPopupHeading').textContent=`🏆 BEST STUDENT OF THE DAY · ${(g.name||'STUDY TRIO').toUpperCase()}`;
+  if($('winnerPopupPhotoWrap'))$('winnerPopupPhotoWrap').innerHTML=avatarHTML(member,'winner-popup-photo');
+  if($('winnerPopupName'))$('winnerPopupName').textContent=displayName;
+  if($('winnerPopupMeta'))$('winnerPopupMeta').textContent=`Chosen by ${g.members.brother.name} (Admin) for ${fmtDate(dateStr)}`;
+  const noteEl=$('winnerPopupNote');
+  if(noteEl){
+    if(win.note){
+      noteEl.textContent=`“${win.note}”`;
+      noteEl.classList.remove('hidden');
+    }else{
+      noteEl.classList.add('hidden');
+    }
+  }
+  $('winnerPopupModal').classList.add('open');
+}
+
+function closeWinnerPopup(){
+  $('winnerPopupModal')?.classList.remove('open');
+}
+
+function maybeAutoShowWinnerPopup(dateStr=todayISO()){
+  const g=data.group;
+  const win=g.winnersByDate&&g.winnersByDate[dateStr];
+  if(!win)return;
+  const sig=`${dateStr}:${win.memberId}:${win.updatedAt||win.memberName}`;
+  if(sig!==lastShownWinnerSignature){
+    lastShownWinnerSignature=sig;
+    openWinnerPopup(dateStr);
+  }
+}
+
+function renderWinnerBanners(dateStr=todayISO()){
+  const g=data.group;
+  const winnerInfo=g.winnersByDate&&g.winnersByDate[dateStr];
+  const winnerMember=winnerInfo&&g.members[winnerInfo.memberId]?g.members[winnerInfo.memberId]:null;
+  const winnerName=winnerInfo?(winnerMember?.name||winnerInfo.memberName):'Not chosen yet today';
+  const winnerNote=winnerInfo&&winnerInfo.note?` · “${winnerInfo.note}”`:'';
+  const subText=winnerInfo
+    ? `Chosen by ${g.members.brother.name} (Admin) for ${fmtDate(dateStr)}${winnerNote}`
+    : `${g.members.brother.name} (Admin) guides You & Friend and picks today's Best Student.`;
+
+  const html=`
+    <div class="winner-left">
+      ${winnerMember?avatarHTML(winnerMember,'winner-photo'):`<div class="winner-photo">🏆</div>`}
+      <div>
+        <div class="winner-badge">🏆 Best Student of the Day · ${escapeHTML(g.name||'Study Trio')}</div>
+        <div class="winner-name">${escapeHTML(winnerName)}</div>
+        <div class="muted small">${escapeHTML(subText)}</div>
+      </div>
+    </div>
+    <div class="actions" style="margin-top:0">
+      ${winnerInfo?`<button type="button" onclick="openWinnerPopup('${escapeHTML(dateStr)}')">🪟 Popup View</button>`:''}
+      <button type="button" class="primary" onclick="showView('group')">👥 Open ${escapeHTML(g.name||'Group')}</button>
+    </div>
+  `;
+  if($('dailyWinnerBanner'))$('dailyWinnerBanner').innerHTML=html;
+  if($('groupWinnerBanner'))$('groupWinnerBanner').innerHTML=html;
+}
+
+function getShareRoomCode(){
+  return String(data.settings?.shareRoomCode||data.group?.id||'').trim();
+}
+
+function buildInviteLink(){
+  const g=data.group;
+  const joinAs=$('inviteJoinMemberSelect')?.value||'friend';
+  const roomCode=getShareRoomCode()||g.id||'grp_default';
+  const payload={
+    gid:g.id||'grp_default',
+    room:roomCode,
+    name:g.name||'Study Trio',
+    me:g.members.me.name,
+    friend:g.members.friend.name,
+    brother:g.members.brother.name,
+    joinAs
+  };
+  const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  const base=window.location.href.split('#')[0].split('?')[0];
+  return `${base}?groupInvite=${encodeURIComponent(encoded)}`;
+}
+
+function updateInviteLinkAndQR(){
+  const url=buildInviteLink();
+  if($('inviteLinkInput'))$('inviteLinkInput').value=url;
+  if($('qrContainer')){
+    const qrSrc=`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(url)}`;
+    $('qrContainer').innerHTML=`
+      <img src="${qrSrc}" alt="Group Invite QR Code">
+      <div style="flex:1;min-width:180px">
+        <strong>Scan or open link to join "${escapeHTML(data.group.name)}"</strong>
+        <div class="muted small" style="margin-top:4px">Clicking or opening this invite link adds/applies the group configuration automatically.</div>
+      </div>
+    `;
+  }
+}
+
+function applyInviteFromURL(){
+  try{
+    const params=new URLSearchParams(window.location.search);
+    let raw=params.get('groupInvite');
+    if(!raw&&window.location.hash.includes('groupInvite=')){
+      raw=window.location.hash.split('groupInvite=')[1].split('&')[0];
+    }
+    if(!raw)return;
+    const decoded=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(raw)))));
+    if(!decoded||typeof decoded!=='object')return;
+    if(decoded.gid)data.group.id=String(decoded.gid);
+    if(decoded.room){
+      data.settings={...(data.settings||{}),shareRoomCode:String(decoded.room).trim()};
+    }
+    if(decoded.name)data.group.name=String(decoded.name).trim()||data.group.name;
+    if(decoded.me)data.group.members.me.name=String(decoded.me).trim()||data.group.members.me.name;
+    if(decoded.friend)data.group.members.friend.name=String(decoded.friend).trim()||data.group.members.friend.name;
+    if(decoded.brother)data.group.members.brother.name=String(decoded.brother).trim()||data.group.members.brother.name;
+    if(decoded.joinAs&&['me','friend','brother'].includes(decoded.joinAs)){
+      data.group.activeViewer=decoded.joinAs;
+    }
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+    toast(`Joined group "${data.group.name}"!`);
+  }catch(e){}
+}
+
+function buildGroupSummaryText(dateStr=todayISO()){
+  const g=data.group;
+  const meSt=getStudentSummary('me',dateStr);
+  const frSt=getStudentSummary('friend',dateStr);
+  const win=g.winnersByDate&&g.winnersByDate[dateStr];
+  const winnerLine=win?`${win.memberName}${win.note?' ('+win.note+')':''}`:'Not selected yet';
+  return [
+    `Group: ${g.name} (${fmtDate(dateStr)})`,
+    `Admin (${g.members.brother.name}) Direction: ${g.direction||'—'}`,
+    `Daily Target: ${g.targets.focusMinutes} min focus | ${g.targets.todosCompleted} completed to-dos`,
+    `${meSt.name}: ${meSt.workMinutes} min work | ${meSt.todosDone}/${meSt.todosTotal||meSt.todosDone} to-dos | ${meSt.meritPoints} merit pts`,
+    `${frSt.name}: ${frSt.workMinutes} min work | ${frSt.todosDone}/${frSt.todosTotal||frSt.todosDone} to-dos | ${frSt.meritPoints} merit pts`,
+    `Best Student of the Day: ${winnerLine}`
+  ].join('\n');
+}
+
+function renderGroup(){
+  const g=data.group;
+  const reviewDate=$('groupReviewDate')?.value||todayISO();
+  if($('groupReviewDate')&&!$('groupReviewDate').value)$('groupReviewDate').value=reviewDate;
+  if($('groupNameInput'))$('groupNameInput').value=g.name||'Study Trio';
+  if($('memberMeInput'))$('memberMeInput').value=g.members.me.name;
+  if($('memberFriendInput'))$('memberFriendInput').value=g.members.friend.name;
+  if($('memberBrotherInput'))$('memberBrotherInput').value=g.members.brother.name;
+  if($('activeViewerSelect'))$('activeViewerSelect').value=g.activeViewer||'me';
+  if($('adminDirectionInput'))$('adminDirectionInput').value=g.direction||'';
+  if($('targetMinutesInput'))$('targetMinutesInput').value=g.targets?.focusMinutes??120;
+  if($('targetTodosInput'))$('targetTodosInput').value=g.targets?.todosCompleted??4;
+  if($('groupDateLabel'))$('groupDateLabel').textContent=fmtDate(reviewDate);
+
+  const studentIds=['me','friend'];
+  if($('winnerSelect')){
+    $('winnerSelect').innerHTML=studentIds.map(id=>`<option value="${id}">${escapeHTML(g.members[id].name)} (Student)</option>`).join('');
+    const existingWinner=g.winnersByDate&&g.winnersByDate[reviewDate];
+    if(existingWinner&&existingWinner.memberId&&studentIds.includes(existingWinner.memberId)){
+      $('winnerSelect').value=existingWinner.memberId;
+    }
+  }
+  if($('winnerNoteInput')){
+    const existingWinner=g.winnersByDate&&g.winnersByDate[reviewDate];
+    $('winnerNoteInput').value=existingWinner?.note||'';
+  }
+  if($('logMemberSelect')){
+    const prev=$('logMemberSelect').value;
+    $('logMemberSelect').innerHTML=studentIds.map(id=>`<option value="${id}">${escapeHTML(g.members[id].name)} (Student)</option>`).join('');
+    if(prev&&studentIds.includes(prev))$('logMemberSelect').value=prev;
+  }
+
+  if($('directionDisplayBox')){
+    $('directionDisplayBox').innerHTML=`
+      <div style="display:flex;align-items:center;gap:10px">
+        ${avatarHTML(g.members.brother,'avatar-img')}
+        <div>
+          <strong style="font-size:13px">📌 ${escapeHTML(g.members.brother.name)} (Admin Direction)</strong>
+          <div class="small" style="margin-top:2px">${escapeHTML(g.direction||'No direction posted yet.')}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  const adminActive=isBrotherAdminActive();
+  if($('adminPickHint')){
+    $('adminPickHint').textContent=adminActive
+      ? `Admin mode active (${g.members.brother.name}): give direction, review work/to-dos, and pick the Best Student of the Day.`
+      : `${g.members.brother.name} is the Admin (direction & review only, not competing). Switch viewer to "${g.members.brother.name} (Admin)" to manage direction & winner.`;
+  }
+
+  const meSt=getStudentSummary('me',reviewDate);
+  const frSt=getStudentSummary('friend',reviewDate);
+  const currentWinnerId=(g.winnersByDate&&g.winnersByDate[reviewDate])?.memberId||'';
+
+  if($('groupTargetProgressBox')){
+    const minTarget=Math.max(1,Number(g.targets?.focusMinutes)||120);
+    const todoTarget=Math.max(1,Number(g.targets?.todosCompleted)||4);
+    const combinedMin=meSt.workMinutes+frSt.workMinutes;
+    const combinedTodos=meSt.todosDone+frSt.todosDone;
+    const minPct=Math.min(100,Math.round(combinedMin/minTarget*100));
+    const todoPct=Math.min(100,Math.round(combinedTodos/todoTarget*100));
+    $('groupTargetProgressBox').innerHTML=`
+      <div class="barlist">
+        ${barRow('Focus target',combinedMin,minTarget,'#8B5CF6',`${combinedMin}/${minTarget}m (${minPct}%)`)}
+        ${barRow('To-do target',combinedTodos,todoTarget,'#0EA5E9',`${combinedTodos}/${todoTarget} (${todoPct}%)`)}
+      </div>
+    `;
+  }
+
+  if($('groupMemberCards')){
+    $('groupMemberCards').innerHTML=[meSt,frSt].map(st=>{
+      const isWinner=currentWinnerId===st.studentId;
+      return `
+        <div class="card">
+          <div class="member-card-head">
+            <div style="display:flex;align-items:center;gap:10px">
+              ${avatarHTML(st,'avatar-img')}
+              <div>
+                <div style="font-size:18px;font-weight:800">${escapeHTML(st.name)} ${isWinner?'🏆':''}</div>
+                <div class="muted small">Merit Score: <strong>${st.meritPoints} pts</strong></div>
+              </div>
+            </div>
+            <span class="role-pill">Student</span>
+          </div>
+          <div class="grid two" style="gap:8px;margin-top:8px">
+            <div style="padding:10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)">
+              <div class="muted small">Work done (Auto)</div>
+              <div style="font-size:20px;font-weight:800;margin-top:2px">${st.workMinutes} min</div>
+              <div class="muted small">${(st.workMinutes/60).toFixed(1)} hrs focus</div>
+            </div>
+            <div style="padding:10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)">
+              <div class="muted small">To-do completed (Auto)</div>
+              <div style="font-size:20px;font-weight:800;margin-top:2px">${st.todosDone}${st.todosTotal?` / ${st.todosTotal}`:''}</div>
+              <div class="muted small">Completed tasks</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Weekly winner counts (Monday to Sunday of selected reviewDate)
+  const wStart=mondayISO(reviewDate),wEnd=addDays(wStart,6);
+  const weekWins={me:0,friend:0};
+  Object.entries(g.winnersByDate||{}).forEach(([d,w])=>{
+    if(d>=wStart&&d<=wEnd&&w&&weekWins[w.memberId]!==undefined)weekWins[w.memberId]++;
+  });
+  if($('weeklyWinCountsBox')){
+    $('weeklyWinCountsBox').innerHTML=`
+      <div class="barlist">
+        ${barRow(g.members.me.name,weekWins.me,Math.max(1,weekWins.me,weekWins.friend),'#8B5CF6',weekWins.me+' wins')}
+        ${barRow(g.members.friend.name,weekWins.friend,Math.max(1,weekWins.me,weekWins.friend),'#0EA5E9',weekWins.friend+' wins')}
+      </div>
+    `;
+  }
+
+  // Daily winner history list
+  const histEntries=Object.entries(g.winnersByDate||{}).sort((a,b)=>b[0].localeCompare(a[0]));
+  if($('winnerHistoryList')){
+    $('winnerHistoryList').innerHTML=histEntries.length?histEntries.map(([d,w])=>{
+      const mObj=g.members[w.memberId]||{name:w.memberName,photo:''};
+      return `<div class="item">${avatarHTML(mObj,'avatar-img')}<div class="item-main"><strong>🏆 ${escapeHTML(mObj.name||w.memberName)}</strong><small>${fmtDate(d)}${w.note?' · '+escapeHTML(w.note):''}</small></div><button type="button" onclick="openWinnerPopup('${escapeHTML(d)}')">Popup</button></div>`;
+    }).join(''):'<div class="empty">No Best Student winners recorded yet.</div>';
+  }
+
+  updateInviteLinkAndQR();
+  renderWinnerBanners(reviewDate);
+}
+
+function updateAuthAndStorageUI(){
+  const btn=$('authBtn'),modeLbl=$('sidebarMode'),note=$('sideStorageNote'),syncBox=$('syncInfoBox');
+  const isAccount=data.auth?.mode==='account'&&data.auth?.username;
+  const gName=data.group?.name||'Study Trio';
+  if($('topEyebrow'))$('topEyebrow').textContent=`GROUP: ${gName.toUpperCase()} · PERSONAL STUDY SPACE`;
+  if(isAccount){
+    const uname=data.auth.username;
+    if(btn)btn.textContent=`👤 ${uname}`;
+    if(modeLbl)modeLbl.textContent=`Account · ${gName}`;
+    setStoragePill('cloud',data.auth.endpoint?'Cloud + Local':'Account + Local');
+    if(note)note.innerHTML=`🔐 <strong>Account active</strong><br>Logged in as <strong>${escapeHTML(uname)}</strong> · Group: <strong>${escapeHTML(gName)}</strong>.`;
+    if(syncBox)syncBox.textContent=`Logged in as "${uname}" (Username + Password · No email). Last sync: ${data.auth.lastSync?new Date(data.auth.lastSync).toLocaleTimeString():'Just now'}.`;
+  }else{
+    if(btn)btn.textContent='👤 Guest · Login';
+    if(modeLbl)modeLbl.textContent=`Guest · ${gName}`;
+    setStoragePill('local','Local + Auto-save');
+    if(note)note.innerHTML=`🔒 <strong>Hybrid storage (Local + Profile)</strong><br>Group: <strong>${escapeHTML(gName)}</strong>. Use as Guest or sign in with Username & Password.`;
+    if(syncBox)syncBox.textContent='Guest/Local mode active: works offline with localStorage. Click "Guest · Login" in the top bar to sign in with Username & Password.';
+  }
+  const signedPanel=$('signedInPanel'),loggedOutPanel=$('loggedOutPanel');
+  if(signedPanel&&loggedOutPanel){
+    signedPanel.classList.toggle('hidden',!isAccount);
+    loggedOutPanel.classList.toggle('hidden',isAccount);
+    if(isAccount){
+      $('activeUserLabel').textContent=data.auth.username;
+      $('lastSyncLabel').textContent=`Last synced: ${data.auth.lastSync?new Date(data.auth.lastSync).toLocaleString():'Not synced yet'}`;
+    }
+  }
+}
+
+const save=()=>{
+  captureCurrentAccountSnapshot();
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  renderAll();
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(()=>syncCloud(true),600);
+};
+
+let toastTimer;function toast(s){const t=$('toast');t.textContent=s;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2200)}
+function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-'+name).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));const gName=data.group?.name||'Study Group';const names={overview:'Overview',group:gName,timetable:'Weekly timetable',goals:"Today's goals",todo:'To-do list',maths:'Maths dashboard',physics:'Physics dashboard',chemistry:'Chemistry dashboard',analytics:'Analytics dashboard',examreports:'Exam Reports',daily:'Daily report',settings:'Settings & backup'};$('pageTitle').textContent=names[name]||name; if(name==='group')renderGroup();if(name==='timetable')renderTimetable();if(['maths','physics','chemistry'].includes(name))renderSubject(name);if(name==='daily')renderDaily();if(name==='examreports')renderExamReports();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+$('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+let goalDate=todayISO(),dailyDate=todayISO(),analyticsDate=todayISO(),timetableDay=0,todoFilter='all';
+function dayGoals(date){return data.goals.filter(x=>x.date===date)}
+function daySessions(date){return data.sessions.filter(x=>x.date===date)}
+function subjectStats(subject,from=null,to=null){let ss=data.sessions.filter(s=>(!subject||s.subject===subject)&&(!from||s.date>=from)&&(!to||s.date<=to));let mm=data.marks.filter(m=>(!subject||m.subject===subject)&&(!from||m.date>=from)&&(!to||m.date<=to));let focus=ss.filter(s=>s.type==='Focus').reduce((a,s)=>a+Number(s.minutes||0),0);let papers=mm.filter(m=>m.type==='Past paper'||m.type==='Paper class').length;let scores=mm.filter(m=>Number(m.max)>0).map(m=>Number(m.score)/Number(m.max)*100);return{focus,sessions:ss.length,papers,avg:scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:0,marks:mm,ss,studyDays:new Set(ss.filter(s=>s.type==='Focus').map(s=>s.date)).size}}
+function totalStats(from=null,to=null){let ss=data.sessions.filter(s=>(!from||s.date>=from)&&(!to||s.date<=to));let mm=data.marks.filter(m=>(!from||m.date>=from)&&(!to||m.date<=to));let focus=ss.filter(s=>s.type==='Focus').reduce((a,s)=>a+Number(s.minutes||0),0);let papers=mm.filter(m=>m.type==='Past paper'||m.type==='Paper class').length;let scored=mm.filter(m=>Number(m.max)>0);let avg=scored.length?scored.reduce((a,m)=>a+Number(m.score)/Number(m.max)*100,0)/scored.length:0;let days=new Set(ss.filter(s=>s.type==='Focus').map(s=>s.date));return{focus,sessions:ss.length,papers,avg,studyDays:days.size,ss,mm}}
+function streak(){let d=todayISO(),n=0;const studied=new Set(data.sessions.filter(s=>s.type==='Focus').map(s=>s.date));while(studied.has(d)){n++;d=addDays(d,-1)}return n}
+function metric(label,value,sub,icon){return `<div class="card"><div class="metric"><div><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub||''}</div></div><div class="metric-icon">${icon||'✦'}</div></div></div>`}
+function barRow(label,value,max,color,tail=''){let pct=max?Math.min(100,value/max*100):0;return `<div class="barrow"><span>${label}</span><div class="track"><div class="fill" style="width:${pct}%;--bar:${color}"></div></div><strong>${tail||value}</strong></div>`}
+function chartHTML(entries,color){let max=Math.max(1,...entries.map(e=>e.value));return `<div class="chart">${entries.map(e=>`<div class="chart-col" title="${escapeHTML(e.label)}: ${e.value}"><b>${e.value||''}</b><div class="chart-bar" style="height:${Math.max(2,e.value/max*100)}%;--bar:${color}"></div><small>${escapeHTML(e.short||e.label)}</small></div>`).join('')}</div>`}
+function weekEntries(date){const start=mondayISO(date);return Array.from({length:7},(_,i)=>{let d=addDays(start,i);let t=totalStats(d,d);return{date:d,label:DAYS[i],short:DAYS[i].slice(0,3),value:Math.round(t.focus)}})}
+function renderOverview(){
+  renderWinnerBanners(todayISO());
+  let t=totalStats();let goals=dayGoals(todayISO());let done=goals.filter(g=>g.done).length;let minutes=t.focus;let avgFocus=t.sessions?Math.round(minutes/t.sessions):0;$('overviewMetrics').innerHTML=metric('Total focus',`${(minutes/60).toFixed(1)} h`,`${minutes} minutes recorded`,'◷')+metric('Total sessions',t.sessions,'All recorded sessions','◉')+metric('Average focus',`${avgFocus} min`,'Per session','⌁')+metric('Study streak',`${streak()} days`,'Consecutive focus days','✦');let d=new Date(data.examDate+'T00:00:00');let remain=Math.ceil((d-new Date(todayISO()+'T00:00:00'))/86400000);$('countdownCard').innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><div class="eyebrow">UNTIL A/L EXAM</div><div style="font-size:clamp(36px,7vw,58px);font-weight:900;line-height:1.2">${remain>=0?remain:0} <span style="font-size:18px;color:var(--muted)">days</span></div><div class="muted small">Target date: ${fmtDate(data.examDate)} · Editable in Settings</div></div><div style="font-size:42px">🎯</div></div>`;$('subjectCards').innerHTML=['Maths','Physics','Chemistry'].map(s=>{let st=subjectStats(s);return `<div class="card subject-card" style="--subject:${subjects[s].color}"><div class="subject-title"><span class="subject-color" style="background:${subjects[s].color}"></span>${s}</div><div class="big">${(st.focus/60).toFixed(1)} h</div><p>${st.sessions} sessions · ${st.papers} papers · ${st.avg.toFixed(1)}% avg score</p><div class="subject-links"><button onclick="showView('${s.toLowerCase()}')">Open dashboard →</button></div></div>`}).join('');$('overviewGoals').innerHTML=goals.length?`<div class="muted small" style="margin-bottom:8px">${done}/${goals.length} complete</div>`+goals.slice(0,4).map(g=>`<div class="item ${g.done?'done':''}"><input type="checkbox" ${g.done?'checked':''} onchange="toggleGoal('${g.id}')"><div class="item-main"><strong>${escapeHTML(g.text)}</strong><small>${escapeHTML(g.subject)}</small></div></div>`).join(''):'<div class="empty">No goals yet. Add your first goal for today.</div>';$('overviewChart').innerHTML=chartHTML(weekEntries(todayISO()),'#a78bfa')}
+function renderGoals(){const goals=dayGoals(goalDate),done=goals.filter(g=>g.done).length;$('goalsDate').textContent=fmtDate(goalDate);$('goalPercent').textContent=(goals.length?Math.round(done/goals.length*100):0)+'%';$('goalCount').textContent=`${done} of ${goals.length} goals completed`;$('goalProgress').style.width=(goals.length?done/goals.length*100:0)+'%';$('goalsList').innerHTML=goals.length?goals.map(g=>`<div class="item ${g.done?'done':''}"><input type="checkbox" ${g.done?'checked':''} onchange="toggleGoal('${g.id}')"><div class="item-main"><strong>${escapeHTML(g.text)}</strong><small>${escapeHTML(g.subject)} · ${fmtDate(g.date)}</small></div><button class="danger" onclick="deleteGoal('${g.id}')">Delete</button></div>`).join(''):'<div class="empty">No goals for this date.</div>'}
+function toggleGoal(id){let g=data.goals.find(x=>x.id===id);if(g)g.done=!g.done;save()}function deleteGoal(id){data.goals=data.goals.filter(x=>x.id!==id);save()}
+$('goalDate').value=goalDate;$('goalDate').addEventListener('change',e=>{goalDate=e.target.value||todayISO();renderGoals()});$('goalForm').addEventListener('submit',e=>{e.preventDefault();data.goals.push({id:crypto.randomUUID(),date:goalDate,text:$('goalText').value.trim(),subject:$('goalSubject').value,done:false});$('goalText').value='';save();toast('Goal added')});
+function renderTodos(){let all=data.todos,done=all.filter(t=>t.done).length;$('todoPending').textContent=all.length-done;$('todoDone').textContent=done;$('todoProgress').style.width=(all.length?done/all.length*100:0)+'%';let filtered=all.filter(t=>todoFilter==='all'||(todoFilter==='done'?t.done:!t.done));$('todoList').innerHTML=filtered.length?filtered.sort((a,b)=>Number(a.done)-Number(b.done)).map(t=>`<div class="item ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTodo('${t.id}')"><div class="item-main"><strong>${escapeHTML(t.text)}</strong><small>${escapeHTML(t.subject)} · ${t.due?fmtDate(t.due):'No due date'} · ${escapeHTML(t.priority)} priority</small></div><span class="tag ${String(t.subject).toLowerCase()}">${escapeHTML(t.subject)}</span><button class="danger" onclick="deleteTodo('${t.id}')">×</button></div>`).join(''):'<div class="empty">Nothing to show here.</div>'}
+function toggleTodo(id){let t=data.todos.find(x=>x.id===id);if(t)t.done=!t.done;save()}function deleteTodo(id){data.todos=data.todos.filter(x=>x.id!==id);save()}
+$('todoForm').addEventListener('submit',e=>{e.preventDefault();data.todos.push({id:crypto.randomUUID(),text:$('todoText').value.trim(),subject:$('todoSubject').value,due:$('todoDue').value,priority:$('todoPriority').value,done:false,created:todayISO()});$('todoText').value='';save();toast('Task added')});document.querySelectorAll('[data-todofilter]').forEach(b=>b.addEventListener('click',()=>{todoFilter=b.dataset.todofilter;document.querySelectorAll('[data-todofilter]').forEach(x=>x.classList.toggle('active',x===b));renderTodos()}));
+function renderTimetable(){let week=mondayISO(todayISO());$('timetableDays').innerHTML=DAYS.map((d,i)=>`<button class="${i===timetableDay?'active':''}" style="${i===timetableDay?'background:var(--accent);color:#151026':''}" onclick="timetableDay=${i};renderTimetable()">${d.slice(0,3)}<small style="display:block;opacity:.7">${fmtDate(addDays(week,i)).split(',')[0]}</small></button>`).join('');let key=addDays(week,timetableDay);let day=data.timetable[key]||{};$('timetableTable').innerHTML='<thead><tr><th>Time</th><th>Plan / activity</th><th>Subject</th><th>Completed</th></tr></thead><tbody>'+Array.from({length:24},(_,h)=>{let x=day[h]||{text:'',subject:'General',done:false};return `<tr><td>${String(h).padStart(2,'0')}:00–${String((h+1)%24).padStart(2,'0')}:00</td><td><input class="slottext" value="${escapeHTML(x.text)}" placeholder="Add activity..." onchange="setSlot('${key}',${h},'text',this.value)"></td><td><select onchange="setSlot('${key}',${h},'subject',this.value)">${['General','Maths','Physics','Chemistry'].map(s=>`<option ${x.subject===s?'selected':''}>${s}</option>`).join('')}</select></td><td><input type="checkbox" ${x.done?'checked':''} onchange="setSlot('${key}',${h},'done',this.checked)" style="width:18px"></td></tr>`}).join('')+'</tbody>'}
+function setSlot(key,h,field,value){if(!data.timetable[key])data.timetable[key]={};if(!data.timetable[key][h])data.timetable[key][h]={text:'',subject:'General',done:false};data.timetable[key][h][field]=value;save();toast('Timetable saved')}
+$('clearTimetable').onclick=()=>{if(confirm('Clear all slots for this day?')){let key=addDays(mondayISO(todayISO()),timetableDay);delete data.timetable[key];save();renderTimetable()}};$('exportTimetable').onclick=()=>{let week=mondayISO(todayISO()),rows=[['Date','Day','Hour','Activity','Subject','Completed']];for(let i=0;i<7;i++){let d=addDays(week,i);for(let h=0;h<24;h++){let x=(data.timetable[d]||{})[h]||{};rows.push([d,DAYS[i],`${String(h).padStart(2,'0')}:00`,x.text||'',x.subject||'General',x.done?'Yes':'No'])}}downloadText('al2027-timetable.csv',rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')};
+function renderSubject(key){let s={maths:'Maths',physics:'Physics',chemistry:'Chemistry'}[key],color=subjects[s].color,st=subjectStats(s);$('subject-'+key).innerHTML=`<div class="grid" id="${key}-metrics">${metric('Total focus',`${(st.focus/60).toFixed(1)} h`,`${st.focus} minutes`, '◷')}${metric('Focus sessions',st.sessions,'All-time sessions','◉')}${metric('Papers recorded',st.papers,'Past paper + paper class','▤')}${metric('Average score',st.avg.toFixed(1)+'%','From marks entered','★')}</div>
+<div class="grid two" style="margin-top:14px"><div class="card"><h2>Focus timer</h2><p class="muted small">Select a focus duration. A completed focus timer records a session.</p><div class="formrow"><div><label>Focus minutes</label><input id="${key}-duration" type="number" min="1" max="240" value="${data.timer.duration||25}"></div><div><label>Session type</label><select id="${key}-sessiontype"><option>Focus</option><option>Paper</option></select></div></div><div class="timer" id="${key}-clock">25:00</div><div class="timer-controls"><button class="primary" id="${key}-start">Start</button><button id="${key}-pause">Pause</button><button id="${key}-reset">Reset</button></div><div class="muted small" id="${key}-timerstatus" style="text-align:center;margin-top:10px">Ready when you are.</div></div>
+<div class="card"><h2>Record paper / study marks</h2><p class="muted small">Enter the score you got and the maximum marks. Percentages are calculated automatically.</p><form id="${key}-markform"><div class="formrow"><div><label>Record type</label><select id="${key}-marktype"><option>Past paper</option><option>Paper class</option><option>Self-study</option></select></div><div><label>Date</label><input id="${key}-markdate" type="date" value="${todayISO()}" required></div></div><div class="formrow three" style="margin-top:10px"><div><label>Marks obtained</label><input id="${key}-score" type="number" min="0" step="any" required placeholder="0"></div><div><label>Maximum marks</label><input id="${key}-max" type="number" min="1" step="any" required placeholder="100"></div><div><label>Paper / note</label><input id="${key}-marknote" placeholder="Paper 01"></div></div><div class="actions"><button class="primary">Save marks</button></div></form></div></div>
+<div class="grid two" style="margin-top:14px"><div class="card"><h2>Weekly study time</h2><p class="muted small">Focus minutes, last 7 days</p><div id="${key}-weekly"></div></div><div class="card"><h2>Performance graphs</h2><p class="muted small">Past paper, paper class and self-study marks.</p><div id="${key}-markgraph"></div></div></div>
+<div class="section-head"><div><h2>Recent ${s} records</h2><p>All sessions and marks for this subject.</p></div></div><div class="card"><div id="${key}-records"></div></div>`;
+renderSubjectCharts(key,s);$(''+key+'-markform').addEventListener('submit',e=>{e.preventDefault();let score=Number($(key+'-score').value),max=Number($(key+'-max').value);if(max<=0||score<0||score>max){toast('Check the marks entered');return}data.marks.push({id:crypto.randomUUID(),subject:s,type:$(key+'-marktype').value,date:$(key+'-markdate').value,score,max,note:$(key+'-marknote').value.trim()});save();toast('Marks saved')});setupTimer(key,s)}
+const timers={};
+function setupTimer(key,subject){
+  let state=timers[key];
+  if(!state){
+    state={left:Math.max(1,Math.min(240,Number($(key+'-duration').value)||25))*60,elapsedSeconds:0,startedAt:0,running:false,interval:null,duration:Number($(key+'-duration').value)||25,sessionType:'Focus'};
+    timers[key]=state;
+  }
+  const draw=()=>{const clock=$(key+'-clock');if(clock)clock.textContent=`${String(Math.floor(Math.max(0,state.left)/60)).padStart(2,'0')}:${String(Math.floor(Math.max(0,state.left)%60)).padStart(2,'0')}`;
+    const status=$(key+'-timerstatus');if(status&&state.running)status.textContent='Focus in progress…';
+    const startBtn=$(key+'-start');if(startBtn)startBtn.textContent=state.running?'Running…':'Start';
+  };
+  const saveElapsed=(message)=>{
+    const seconds=state.elapsedSeconds;
+    if(seconds>0){
+      const mins=Math.round((seconds/60)*100)/100;
+      data.sessions.push({id:crypto.randomUUID(),date:todayISO(),subject,type:state.sessionType||'Focus',minutes:mins,completed:state.left<=0});
+      save();toast(`${subject}: ${mins} min saved`);
+    }
+    state.elapsedSeconds=0;
+    const status=$(key+'-timerstatus');if(status)status.textContent=seconds>0?`${Math.round(seconds/60*100)/100} minutes saved. ${message}`:message;
+  };
+  const stopAndSave=()=>{
+    if(state.running){
+      state.elapsedSeconds+=Math.max(0,(Date.now()-state.startedAt)/1000);
+      state.running=false;state.startedAt=0;
+      if(state.interval)clearInterval(state.interval);state.interval=null;
+      saveElapsed('Stopped. Ready to start another session.');
+    }else{
+      if(state.interval)clearInterval(state.interval);state.interval=null;
+      const status=$(key+'-timerstatus');if(status)status.textContent='Timer stopped.';
+    }
+    draw();
+  };
+  $(key+'-duration').value=state.duration||25;
+  $(key+'-duration').onchange=()=>{
+    if(state.running)stopAndSave();
+    state.duration=Math.max(1,Math.min(240,Number($(key+'-duration').value)||25));
+    state.left=state.duration*60;state.elapsedSeconds=0;draw();
+  };
+  $(key+'-sessiontype').value=state.sessionType||'Focus';
+  $(key+'-sessiontype').onchange=()=>{state.sessionType=$(key+'-sessiontype').value};
+  $(key+'-start').onclick=()=>{
+    if(state.running)return;
+    if(state.left<=0)state.left=(state.duration||25)*60;
+    state.sessionType=$(key+'-sessiontype').value||state.sessionType||'Focus';
+    state.running=true;state.startedAt=Date.now();
+    const status=$(key+'-timerstatus');if(status)status.textContent='Focus in progress…';draw();
+    if(state.interval)clearInterval(state.interval);
+    state.interval=setInterval(()=>{
+      if(!state.running)return;
+      const now=Date.now();
+      const delta=Math.min(state.left,Math.max(0,(now-state.startedAt)/1000));
+      state.startedAt=now;state.elapsedSeconds+=delta;state.left=Math.max(0,state.left-delta);draw();
+      if(state.left<=0){
+        state.running=false;state.startedAt=0;
+        if(state.interval)clearInterval(state.interval);state.interval=null;
+        saveElapsed('Completed! Session saved.');
+        const status2=$(key+'-timerstatus');if(status2)status2.textContent='Completed! Session saved.';
+      }
+    },250);
+  };
+  $(key+'-pause').onclick=stopAndSave;
+  $(key+'-reset').onclick=()=>{
+    if(state.running){state.running=false;state.startedAt=0;if(state.interval)clearInterval(state.interval);state.interval=null;}
+    state.elapsedSeconds=0;state.duration=Math.max(1,Math.min(240,Number($(key+'-duration').value)||25));state.left=state.duration*60;draw();
+    const status=$(key+'-timerstatus');if(status)status.textContent='Reset. Unsaved time was discarded.';
+  };
+  draw();
+}
+function renderSubjectCharts(key,s){let days=weekEntries(todayISO()).map(e=>({label:e.label,short:e.short,value:Math.round(subjectStats(s,e.date,e.date).focus)}));$(key+'-weekly').innerHTML=chartHTML(days,subjects[s].color);let types=['Past paper','Paper class','Self-study'];let avgs=types.map(type=>{let a=data.marks.filter(m=>m.subject===s&&m.type===type&&Number(m.max)>0);return{type,avg:a.length?a.reduce((n,m)=>n+Number(m.score)/Number(m.max)*100,0)/a.length:0,count:a.length}});let recentMarks=data.marks.filter(m=>m.subject===s&&Number(m.max)>0).sort((a,b)=>a.date.localeCompare(b.date)).slice(-8);$(key+'-markgraph').innerHTML='<div class="barlist">'+avgs.map(a=>barRow(a.type,a.avg,100,subjects[s].color,a.avg.toFixed(1)+'%')).join('')+'</div><h3 style="margin:18px 0 6px">Individual paper marks</h3>'+(recentMarks.length?'<div class="barlist">'+recentMarks.map(m=>barRow((m.date||'').slice(5)+' '+m.type,Number(m.score),Number(m.max),subjects[s].color,`${m.score}/${m.max} · ${(Number(m.score)/Number(m.max)*100).toFixed(1)}%`)).join('')+'</div>':'<p class="muted small">Add paper or self-study marks to see individual scores here.</p>')+'<p class="muted small">Bars compare actual marks obtained against each record maximum. Type averages are shown above.</p>';let records=[...data.sessions.filter(x=>x.subject===s).map(x=>({...x,kind:'Session',detail:`${x.type} · ${x.minutes} min`})),...data.marks.filter(x=>x.subject===s).map(x=>({...x,kind:'Marks',detail:`${x.type} · ${x.score}/${x.max} (${(x.score/x.max*100).toFixed(1)}%)${x.note?' · '+x.note:''}`}))].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,20);$(key+'-records').innerHTML=records.length?'<div class="list">'+records.map(r=>`<div class="item"><div class="item-main"><strong>${escapeHTML(r.detail)}</strong><small>${fmtDate(r.date)} · ${r.kind}</small></div><button class="danger" onclick="deleteRecord('${r.id}','${r.kind}')">Delete</button></div>`).join('')+'</div>':'<div class="empty">No records yet. Complete a focus timer or enter marks above.</div>'}
+function deleteRecord(id,kind){if(kind==='Marks')data.marks=data.marks.filter(x=>x.id!==id);else data.sessions=data.sessions.filter(x=>x.id!==id);save()}
+function renderAnalytics(){let t=totalStats(),avgFocus=t.sessions?Math.round(t.focus/t.sessions):0;$('analyticsMetrics').innerHTML=metric('Total focus',`${(t.focus/60).toFixed(1)} h`,`${t.focus} minutes`,'◷')+metric('Total sessions',t.sessions,'Focus and paper sessions','◉')+metric('Average focus',`${avgFocus} min`,'Minutes per session','⌁')+metric('Average score',t.avg.toFixed(1)+'%','All saved marks','★')+metric('Study streak',streak()+' days','Consecutive days','✦');let allMax=Math.max(1,...['Maths','Physics','Chemistry'].map(s=>subjectStats(s).focus));$('progressOverview').innerHTML=['Maths','Physics','Chemistry'].map(s=>barRow(s,subjectStats(s).focus,allMax,subjects[s].color,(subjectStats(s).focus/60).toFixed(1)+' h')).join('');let start=mondayISO(analyticsDate),end=addDays(start,6),maxW=Math.max(1,...['Maths','Physics','Chemistry'].map(s=>subjectStats(s,start,end).focus));$('weeklyFocus').innerHTML=['Maths','Physics','Chemistry'].map(s=>barRow(s,subjectStats(s,start,end).focus,maxW,subjects[s].color,Math.round(subjectStats(s,start,end).focus)+' min')).join('');let prev=addDays(start,-7),prevEnd=addDays(start,-1),a=totalStats(start,end),b=totalStats(prev,prevEnd);$('weekCompare').innerHTML=`<thead><tr><th>Metric</th><th>This week</th><th>Last week</th><th>Difference</th></tr></thead><tbody>${[['Focus time',`${(a.focus/60).toFixed(1)} h`,`${(b.focus/60).toFixed(1)} h`,`${((a.focus-b.focus)/60).toFixed(1)} h`],['Papers done',a.papers,b.papers,a.papers-b.papers],['Average score',a.avg.toFixed(1)+'%',b.avg.toFixed(1)+'%',(a.avg-b.avg).toFixed(1)+'%'],['Study days',a.studyDays,b.studyDays,a.studyDays-b.studyDays]].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody>`;let d=totalStats(analyticsDate,analyticsDate),focus=d.ss.filter(x=>x.type==='Focus').length,papers=d.ss.filter(x=>x.type==='Paper').length;$('sessionBreakdown').innerHTML=`<div class="grid two">${metric('Focus sessions',focus,'On '+fmtDate(analyticsDate),'◷')}${metric('Paper sessions',papers,'On '+fmtDate(analyticsDate),'▤')}</div><div class="list" style="margin-top:10px">${d.ss.length?d.ss.map(x=>`<div class="item"><div class="item-main"><strong>${escapeHTML(x.subject)} · ${escapeHTML(x.type)}</strong><small>${x.minutes} min</small></div></div>`).join(''):'<div class="empty">No sessions recorded for this day.</div>'}</div>`;$('weeklyChart').innerHTML=chartHTML(weekEntries(analyticsDate),'#a78bfa');$('performanceGraphs').innerHTML=['Maths','Physics','Chemistry'].map(s=>{let types=['Past paper','Self-study'];let values=types.map(type=>{let ms=data.marks.filter(m=>m.subject===s&&m.type===type&&Number(m.max)>0);return{type,avg:ms.length?ms.reduce((n,m)=>n+Number(m.score)/Number(m.max)*100,0)/ms.length:0}});let individual=data.marks.filter(m=>m.subject===s&&Number(m.max)>0).sort((a,b)=>a.date.localeCompare(b.date)).slice(-6);return `<div class="card"><h3 style="margin-top:0"><span class="subject-color" style="background:${subjects[s].color}"></span>${s}</h3><div class="barlist">${values.map(v=>barRow(v.type,v.avg,100,subjects[s].color,v.avg.toFixed(1)+'%')).join('')}</div><h4 style="margin-bottom:8px">Paper marks · score / maximum</h4>${individual.length?'<div class="barlist">'+individual.map(m=>barRow((m.date||'').slice(5)+' '+m.type,Number(m.score),Number(m.max),subjects[s].color,`${m.score}/${m.max} · ${(Number(m.score)/Number(m.max)*100).toFixed(1)}%`)).join('')+'</div>':'<p class="muted small">No marks recorded yet.</p>'}</div>`}).join('')}
+function lineGraphHTML(subject){
+  const records=data.marks.filter(m=>m.subject===subject&&Number(m.max)>0).sort((a,b)=>a.date.localeCompare(b.date));
+  if(!records.length)return '<div class="empty">No marks recorded yet. Add marks in the '+subject+' dashboard to see this graph.</div>';
+  const dates=[...new Set(records.map(m=>m.date))].sort();
+  const byDate=date=>records.filter(m=>m.date===date);
+  const series=[
+    {name:'Total',color:'#168bff',filter:()=>true},
+    {name:'MCQ',color:'#00c995',filter:m=>/mcq/i.test((m.note||'')+' '+(m.type||''))},
+    {name:'Essay',color:'#ffad18',filter:m=>/essay/i.test((m.note||'')+' '+(m.type||''))}
+  ];
+  const pointData=series.map(ser=>({ ...ser, points:dates.map((date)=>{
+    const rows=byDate(date).filter(ser.filter);
+    if(!rows.length)return null;
+    const score=rows.reduce((sum,m)=>sum+Number(m.score),0);
+    const max=rows.reduce((sum,m)=>sum+Number(m.max),0);
+    return {date,score,max,rows};
+  })}));
+  const present=pointData.filter(ser=>ser.name==='Total'||ser.points.some(Boolean));
+  const maxValue=Math.max(10,...pointData.flatMap(ser=>ser.points.filter(Boolean).map(p=>p.score)));
+  const yMax=Math.max(10,Math.ceil(maxValue/10)*10);
+  const W=Math.max(900,dates.length*58),H=360,L=58,R=24,T=24,B=105,plotW=W-L-R,plotH=H-T-B;
+  const x=i=>dates.length===1?L+plotW/2:L+i*plotW/(dates.length-1);
+  const y=value=>T+plotH-(value/yMax)*plotH;
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${subject} exam marks line graph" style="width:100%;height:auto;display:block;min-width:700px">`;
+  for(let v=0;v<=yMax;v+=Math.max(1,Math.ceil(yMax/5/10)*10)){let yy=y(v);svg+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#64748b" stroke-opacity=".28"/><text x="${L-12}" y="${yy+4}" fill="currentColor" opacity=".75" font-size="12" text-anchor="end">${v}</text>`}
+  svg+=`<text x="15" y="${T+plotH/2}" fill="currentColor" font-size="12" text-anchor="middle" transform="rotate(-90 15 ${T+plotH/2})">Marks obtained</text>`;
+  present.forEach(ser=>{const pts=ser.points.map((p,i)=>p?({...p,x:x(i),y:y(p.score)}):null).filter(Boolean);if(pts.length>1)svg+=`<polyline points="${pts.map(p=>`${p.x},${p.y}`).join(' ')}" fill="none" stroke="${ser.color}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;pts.forEach(p=>{const detail=p.rows.map(m=>`${m.type}: ${m.score}/${m.max}`).join(' | ');svg+=`<circle cx="${p.x}" cy="${p.y}" r="8" fill="${ser.color}" stroke="#fff" stroke-width="2"><title>${escapeHTML(p.date+' · '+ser.name+' · '+p.score+'/'+p.max+' marks · '+detail)}</title></circle><text x="${p.x}" y="${p.y-13}" fill="currentColor" font-size="12" font-weight="800" text-anchor="middle">${p.score}</text>`})});
+  dates.forEach((date,i)=>{svg+=`<line x1="${x(i)}" y1="${T+plotH}" x2="${x(i)}" y2="${T+plotH+5}" stroke="currentColor" opacity=".45"/>`;if(dates.length<=24)svg+=`<text x="${x(i)+3}" y="${T+plotH+18}" fill="currentColor" opacity=".8" font-size="10" text-anchor="start" transform="rotate(45 ${x(i)+3} ${T+plotH+18})">${escapeHTML(date)}</text>`});
+  svg+='</svg>';
+  const legend=`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:12px;margin:4px 0 12px">${present.map(ser=>`<span style="display:inline-flex;gap:6px;align-items:center"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${ser.color};border:2px solid #fff"></i>${ser.name}</span>`).join('')}</div>`;
+  const recent=[...records].reverse().slice(0,8);
+  return legend+'<div style="width:100%;overflow-x:auto">'+svg+'</div><p class="muted small">The graph plots the exact marks entered (not averaged percentages). Larger dots and labels show each score; hover over a dot to see the score and maximum marks. To show separate MCQ or Essay lines, include “MCQ” or “Essay” in the Paper / note field when entering marks.</p><h3 style="margin:16px 0 8px">Recent marks</h3><div class="list">'+recent.map(m=>`<div class="item"><div class="item-main"><strong>${escapeHTML(m.note||m.type)} · ${escapeHTML(String(m.score))}/${escapeHTML(String(m.max))} (${(Number(m.score)/Number(m.max)*100).toFixed(1)}%)</strong><small>${fmtDate(m.date)} · ${escapeHTML(m.type)}</small></div></div>`).join('')+'</div>';
+}
+function renderExamReports(){$('examReportGraphs').innerHTML=['Maths','Physics','Chemistry'].map(s=>`<div class="card" style="--subject:${subjects[s].color}"><div class="section-head" style="margin-top:0"><div><h2><span class="subject-color" style="background:${subjects[s].color}"></span>${s}</h2><p>Exam marks overview</p></div><button onclick="showView('${s.toLowerCase()}')">Add / edit marks</button></div>${lineGraphHTML(s)}</div>`).join('')}
+function renderDaily(){dailyDate=$('dailyDate').value||todayISO();let t=totalStats(dailyDate,dailyDate),goals=dayGoals(dailyDate),done=goals.filter(g=>g.done).length,todos=data.todos.filter(x=>x.due===dailyDate),ss=t.ss;$('dailyMetrics').innerHTML=metric('Focus time',`${(t.focus/60).toFixed(1)} h`,`${t.focus} minutes`,'◷')+metric('Total sessions',t.sessions,'Focus + paper sessions','◉')+metric('Papers recorded',t.papers,'Paper marks entered','▤')+metric('Goals completed',`${done}/${goals.length}`,'For selected date','◎');$('dailySessions').innerHTML=ss.length?'<div class="list">'+ss.map(x=>`<div class="item"><div class="item-main"><strong>${escapeHTML(x.subject)} · ${escapeHTML(x.type)}</strong><small>${x.minutes} minutes</small></div></div>`).join('')+'</div>':'<div class="empty">No focus sessions on this date.</div>';$('dailyTasks').innerHTML=(goals.length?goals.map(g=>`<div class="item ${g.done?'done':''}"><span>${g.done?'✓':'○'}</span><div class="item-main"><strong>${escapeHTML(g.text)}</strong><small>${escapeHTML(g.subject)}</small></div></div>`).join(''):'<div class="muted small">No goals for this date.</div>')+(todos.length?'<h3>Tasks due</h3>'+todos.map(x=>`<div class="item ${x.done?'done':''}"><span>${x.done?'✓':'○'}</span><div class="item-main"><strong>${escapeHTML(x.text)}</strong></div></div>`).join(''):'');let rec=[...data.marks.filter(x=>x.date===dailyDate).map(x=>({...x,detail:`${x.subject} · ${x.type}: ${x.score}/${x.max} (${(x.score/x.max*100).toFixed(1)}%)`})),...ss.map(x=>({...x,detail:`${x.subject} · ${x.type}: ${x.minutes} min`}))];$('dailyRecords').innerHTML=rec.length?'<div class="list">'+rec.map(x=>`<div class="item"><div class="item-main"><strong>${escapeHTML(x.detail)}</strong><small>${x.note?escapeHTML(x.note)+' · ':''}${fmtDate(x.date)}</small></div></div>`).join('')+'</div>':'<div class="empty">No study records saved for this date.</div>'}
+function renderAll(){updateAuthAndStorageUI();syncCrossDeviceInputs();renderOverview();renderGroup();renderGoals();renderTodos();renderAnalytics();renderExamReports();if($('view-daily').classList.contains('active'))renderDaily();['maths','physics','chemistry'].forEach(k=>{if($('view-'+k).classList.contains('active'))renderSubject(k)});$('examDate').value=data.examDate}
+function downloadText(filename,text,contentType){let blob=new Blob([text],{type:contentType}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url)}
+
+// Photo file reader helper
+function readImageFile(file){
+  return new Promise((resolve,reject)=>{
+    if(!file)return resolve('');
+    const reader=new FileReader();
+    reader.onload=()=>resolve(String(reader.result||''));
+    reader.onerror=reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// Group, Photos, Direction, Targets, QR & Winner handlers
+if($('groupReviewDate'))$('groupReviewDate').value=todayISO();
+if($('groupReviewDate'))$('groupReviewDate').addEventListener('change',()=>renderGroup());
+if($('inviteJoinMemberSelect'))$('inviteJoinMemberSelect').addEventListener('change',updateInviteLinkAndQR);
+
+$('groupSettingsForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const gName=($('groupNameInput').value||'').trim()||'Study Trio';
+  const meName=($('memberMeInput').value||'').trim()||'Me';
+  const friendName=($('memberFriendInput').value||'').trim()||'Friend';
+  const brotherName=($('memberBrotherInput').value||'').trim()||'Brother';
+  const activeViewer=$('activeViewerSelect').value||'me';
+  const urlOverride=($('photoUrlInput')?.value||'').trim();
+  const targetMemberId=$('logMemberSelect')?.value||'me';
+
+  const meFile=$('memberMePhotoInput')?.files?.[0];
+  const frFile=$('memberFriendPhotoInput')?.files?.[0];
+  const brFile=$('memberBrotherPhotoInput')?.files?.[0];
+
+  if(meFile)data.group.members.me.photo=await readImageFile(meFile);
+  if(frFile)data.group.members.friend.photo=await readImageFile(frFile);
+  if(brFile)data.group.members.brother.photo=await readImageFile(brFile);
+  if(urlOverride&&isSafePhotoUrl(urlOverride)&&data.group.members[targetMemberId]){
+    data.group.members[targetMemberId].photo=urlOverride;
+  }
+
+  data.group.name=gName;
+  data.group.members.me.name=meName;
+  data.group.members.friend.name=friendName;
+  data.group.members.brother.name=brotherName;
+  data.group.members.brother.role='Admin';
+  data.group.activeViewer=activeViewer;
+
+  const reviewDate=$('groupReviewDate').value||todayISO();
+  const win=data.group.winnersByDate[reviewDate];
+  if(win&&win.memberId&&data.group.members[win.memberId]){
+    win.memberName=data.group.members[win.memberId].name;
+  }
+
+  if($('memberMePhotoInput'))$('memberMePhotoInput').value='';
+  if($('memberFriendPhotoInput'))$('memberFriendPhotoInput').value='';
+  if($('memberBrotherPhotoInput'))$('memberBrotherPhotoInput').value='';
+  if($('photoUrlInput'))$('photoUrlInput').value='';
+
+  save();
+  toast(`Group "${gName}" & photos saved`);
+});
+
+$('directionForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  data.group.direction=($('adminDirectionInput').value||'').trim();
+  data.group.directionUpdatedAt=new Date().toISOString();
+  save();
+  toast('Admin direction updated');
+});
+
+$('winnerForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const reviewDate=$('groupReviewDate').value||todayISO();
+  const memberId=$('winnerSelect').value;
+  if(!['me','friend'].includes(memberId)){toast('Only students (Me or Friend) can win');return}
+  const memberName=data.group.members[memberId]?.name||memberId;
+  const note=($('winnerNoteInput').value||'').trim();
+  const updatedAt=new Date().toISOString();
+  data.group.winnersByDate[reviewDate]={
+    memberId,
+    memberName,
+    note,
+    chosenBy:data.group.members.brother.name,
+    updatedAt
+  };
+  save();
+  lastShownWinnerSignature=`${reviewDate}:${memberId}:${updatedAt}`;
+  openWinnerPopup(reviewDate);
+  toast(`🏆 ${memberName} is Best Student of the Day!`);
+});
+
+$('clearWinnerBtn').addEventListener('click',()=>{
+  const reviewDate=$('groupReviewDate').value||todayISO();
+  delete data.group.winnersByDate[reviewDate];
+  if($('winnerNoteInput'))$('winnerNoteInput').value='';
+  save();
+  toast('Cleared winner for selected date');
+});
+
+$('groupTargetForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const focusMinutes=Math.max(1,Number($('targetMinutesInput').value)||120);
+  const todosCompleted=Math.max(1,Number($('targetTodosInput').value)||4);
+  data.group.targets={focusMinutes,todosCompleted};
+  save();
+  toast('Daily group targets saved');
+});
+
+$('generateInviteBtn').addEventListener('click',()=>{
+  updateInviteLinkAndQR();
+  toast('Invite link & QR code updated');
+});
+
+$('copyInviteLinkBtn').addEventListener('click',()=>{
+  const url=buildInviteLink();
+  if($('inviteLinkInput'))$('inviteLinkInput').value=url;
+  navigator.clipboard?.writeText(url).then(()=>toast('Invite link copied!')).catch(()=>toast('Copy from the invite link box'));
+});
+
+// Winner popup handlers
+$('closeWinnerPopupBtn')?.addEventListener('click',closeWinnerPopup);
+$('dismissWinnerPopupBtn')?.addEventListener('click',closeWinnerPopup);
+$('winnerPopupModal')?.addEventListener('click',e=>{if(e.target===$('winnerPopupModal'))closeWinnerPopup()});
+$('openWinnerPopupBtn')?.addEventListener('click',()=>{
+  const reviewDate=$('groupReviewDate')?.value||todayISO();
+  openWinnerPopup(reviewDate);
+});
+
+$('copyGroupSummaryBtn').addEventListener('click',()=>{
+  const reviewDate=$('groupReviewDate')?.value||todayISO();
+  const txt=buildGroupSummaryText(reviewDate);
+  navigator.clipboard?.writeText(txt).then(()=>toast('Group summary copied!')).catch(()=>toast('Could not copy automatically'));
+});
+
+$('downloadGroupSummaryBtn').addEventListener('click',()=>{
+  const reviewDate=$('groupReviewDate')?.value||todayISO();
+  const txt=buildGroupSummaryText(reviewDate);
+  downloadText(`${(data.group.name||'group').toLowerCase().replace(/[^a-z0-9]+/g,'-')}-summary-${reviewDate}.txt`,txt,'text/plain');
+  toast('Group summary exported');
+});
+
+// Auth modal (Username + Password + Guest — No Email)
+const openAuthModal=()=>{
+  $('loginError').classList.add('hidden');
+  $('registerError').classList.add('hidden');
+  $('authModal').classList.add('open');
+};
+const closeAuthModal=()=>$('authModal').classList.remove('open');
+$('authBtn').addEventListener('click',openAuthModal);
+$('closeAuthModal').addEventListener('click',closeAuthModal);
+$('authModal').addEventListener('click',e=>{if(e.target===$('authModal'))closeAuthModal()});
+
+document.querySelectorAll('[data-authtab]').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    const mode=tab.dataset.authtab;
+    document.querySelectorAll('[data-authtab]').forEach(t=>t.classList.toggle('active',t===tab));
+    $('loginForm').classList.toggle('hidden',mode!=='login');
+    $('registerForm').classList.toggle('hidden',mode!=='register');
+    $('loginError').classList.add('hidden');
+    $('registerError').classList.add('hidden');
+  });
+});
+
+const switchToGuest=()=>{
+  data.auth={...data.auth,mode:'guest',username:''};
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  updateAuthAndStorageUI();
+  closeAuthModal();
+  toast('Guest + Local mode active');
+};
+$('continueGuestBtn').addEventListener('click',switchToGuest);
+$('continueGuestBtn2').addEventListener('click',switchToGuest);
+$('logoutBtn').addEventListener('click',switchToGuest);
+
+$('registerForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const errEl=$('registerError');
+  errEl.classList.add('hidden');
+  const rawName=$('regUsername').value.trim();
+  const uname=rawName.toLowerCase();
+  const pw=$('regPassword').value;
+  const pw2=$('regPasswordConfirm').value;
+  const endpoint=$('regEndpoint').value.trim();
+
+  if(rawName.length<3){errEl.textContent='Username එකට අකුරු 3ක්වත් ඇතුළත් කරන්න.';errEl.classList.remove('hidden');return}
+  if(pw!==pw2){errEl.textContent='Password දෙක සමාන නැත.';errEl.classList.remove('hidden');return}
+  const users=getUsers();
+  if(users[uname]){errEl.textContent='මෙම Username එක දැනටමත් භාවිතයේ ඇත. Sign In වන්න.';errEl.classList.remove('hidden');return}
+
+  const hash=await hashPassword(uname,pw);
+  users[uname]={displayName:rawName,hash,endpoint,createdAt:new Date().toISOString()};
+  saveUsers(users);
+
+  data.auth={mode:'account',username:rawName,endpoint,lastSync:null};
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  $('regPassword').value='';$('regPasswordConfirm').value='';
+  updateAuthAndStorageUI();
+  closeAuthModal();
+  await syncCloud(false);
+  toast(`Welcome, ${rawName}!`);
+});
+
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const errEl=$('loginError');
+  errEl.classList.add('hidden');
+  const rawName=$('loginUsername').value.trim();
+  const uname=rawName.toLowerCase();
+  const pw=$('loginPassword').value;
+  const users=getUsers();
+  const record=users[uname];
+
+  if(!record){errEl.textContent='Username හමු නොවීය. පළමුව Create Account වෙතින් ගිණුමක් සාදන්න.';errEl.classList.remove('hidden');return}
+  const hash=await hashPassword(uname,pw);
+  if(hash!==record.hash){errEl.textContent='Password එක වැරදියි.';errEl.classList.remove('hidden');return}
+
+  const profileRaw=localStorage.getItem(PROFILE_PREFIX+uname);
+  if(profileRaw){
+    const savedProfile=JSON.parse(profileRaw);
+    const {auth,...currentPayload}=data;
+    const merged=mergeSnapshots(savedProfile,currentPayload);
+    data={...merged,auth:{mode:'account',username:record.displayName||rawName,endpoint:record.endpoint||'',lastSync:null}};
+  }else{
+    data.auth={mode:'account',username:record.displayName||rawName,endpoint:record.endpoint||'',lastSync:null};
+  }
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  $('loginPassword').value='';
+  renderAll();
+  closeAuthModal();
+  await syncCloud(false);
+  toast(`Signed in as ${data.auth.username}`);
+});
+
+function syncCrossDeviceInputs(){
+  if($('shareRoomCodeInput'))$('shareRoomCodeInput').value=getShareRoomCode();
+  if($('firebaseConfigInput'))$('firebaseConfigInput').value=data.settings?.firebaseConfig||'';
+  if($('crossDeviceStatusText')){
+    const hasFb=Boolean(getFirestoreClient());
+    const rc=getShareRoomCode();
+    $('crossDeviceStatusText').textContent=hasFb
+      ? `Firebase active (Room/Doc: "${getCrossDeviceDocId()||'default'}"). Changes sync across devices.`
+      : (rc ? `Room code "${rc}" saved. Paste Firebase config JSON (or use a sync endpoint) to sync across separate devices.` : 'Enter a shared Room Code + Firebase config JSON to share live data across other devices.');
+  }
+}
+
+$('saveCrossDeviceBtn')?.addEventListener('click',async ()=>{
+  const roomCode=($('shareRoomCodeInput')?.value||'').trim();
+  const fbCfgRaw=($('firebaseConfigInput')?.value||'').trim();
+  if(fbCfgRaw){
+    try{
+      const parsedCfg=JSON.parse(fbCfgRaw);
+      if(!parsedCfg.apiKey||!parsedCfg.projectId){
+        toast('Firebase config needs apiKey and projectId');
+        return;
+      }
+    }catch(e){
+      toast('Invalid Firebase config JSON');
+      return;
+    }
+  }
+  data.settings={...(data.settings||{}),shareRoomCode:roomCode,firebaseConfig:fbCfgRaw};
+  if(roomCode)data.group.id=roomCode;
+  _fbDb=null;_fbConfigKey='';
+  save();
+  syncCrossDeviceInputs();
+  await syncCloud(false);
+});
+
+$('pullCrossDeviceBtn')?.addEventListener('click',async ()=>{
+  syncCrossDeviceInputs();
+  await syncCloud(false);
+});
+
+$('syncNowBtn').addEventListener('click',()=>{syncCrossDeviceInputs();syncCloud(false)});
+$('modalSyncBtn').addEventListener('click',()=>syncCloud(false));
+
+$('analyticsDate').value=analyticsDate;$('analyticsDate').addEventListener('change',e=>{analyticsDate=e.target.value||todayISO();renderAnalytics()});$('dailyDate').value=dailyDate;$('dailyDate').addEventListener('change',()=>renderDaily());$('saveExam').onclick=()=>{data.examDate=$('examDate').value||'2027-08-01';save();toast('Exam date saved')};
+$('exportBackup').onclick=()=>downloadText('al2027-study-backup-'+todayISO()+'.json',JSON.stringify(data,null,2),'application/json');$('importBackup').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!obj||typeof obj!=='object'||!Array.isArray(obj.sessions)||!Array.isArray(obj.marks))throw Error();if(confirm('Import this backup? Current data will be replaced.')){data={...fresh(),...obj,auth:{...fresh().auth,...(obj.auth||data.auth||{})}};save();toast('Backup restored')}}catch(err){alert('Could not import this file. Please choose a valid Study Hub backup.')}e.target.value=''});
+$('resetData').onclick=()=>{if(confirm('This permanently deletes all Study Hub data saved in this browser. Export a backup first if you need one.')){const keepAuth=data.auth;data={...fresh(),auth:keepAuth};save();toast('All local data reset')}};
+$('quickAdd').onclick=()=>{const choice=prompt('What would you like to add? Type: goal, task, marks, or group');if(!choice)return;let c=choice.toLowerCase();if(c==='goal'){showView('goals');$('goalText').focus()}else if(c==='task'){showView('todo');$('todoText').focus()}else if(c==='group'){showView('group');$('groupNameInput').focus()}else if(c==='marks'){let s=prompt('Subject: Maths, Physics, or Chemistry');if(['Maths','Physics','Chemistry'].includes(s)){showView(s.toLowerCase());setTimeout(()=>$(s.toLowerCase()+'-score')?.focus(),100)}}};
+function renderTimetableInitial(){renderTimetable()}
+const THEME_KEY='al2027-studyhub-theme';
+function applyTheme(theme){const chosen=theme==='dark'?'dark':'light';document.body.dataset.theme=chosen;const btn=$('themeToggle');if(btn){btn.textContent=chosen==='dark'?'☀️ Light mode':'🌙 Dark mode';btn.setAttribute('aria-label',chosen==='dark'?'Switch to light mode':'Switch to dark mode');btn.setAttribute('aria-pressed',String(chosen==='dark'));}try{localStorage.setItem(THEME_KEY,chosen)}catch(e){}}
+$('themeToggle').addEventListener('click',()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark'));
+let savedTheme='light';try{savedTheme=localStorage.getItem(THEME_KEY)||'light'}catch(e){}applyTheme(savedTheme);
+applyInviteFromURL();
+renderAll();renderTimetableInitial();
+maybeAutoShowWinnerPopup(todayISO());
+</script>
+</body>
+</html>
